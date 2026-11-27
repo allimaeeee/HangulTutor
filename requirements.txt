@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+# STRONGLY RECOMMENDED (required for real recordings): Praat formant + voicing tracking, used automatically when installed
+praat-parselmouth>=0.4.3
+# only for tools/import_ohio_state.py: pypdf
+# ffmpeg (system binary) is needed only for non-WAV audio such as browser webm/opus and for tools/import_seeingspeech.py

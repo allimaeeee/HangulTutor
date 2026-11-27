@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.webm
+references/seeingspeech/
+references/manifest.json
+references/ohio_state/
+references/forvo_clips/
+references/recordings/
+references/textgrids/
