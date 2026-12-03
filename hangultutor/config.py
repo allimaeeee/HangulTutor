@@ -16,7 +16,7 @@ class Config:
     praat_ceilings: tuple = (4800.0, 5500.0, 6200.0)   # max-formant candidates; the steadiest track wins
 
     # pass margins
-    pass_threshold: float = 0.60          # token/word similarity needed to pass
+    pass_threshold: float = 0.30          # token/word similarity needed to pass
     weakest_token_factor: float = 0.75    # every token must reach threshold * factor
     critical_metric_floor: float = 0.30   # formant/VOT/centroid below this fails the token outright
 

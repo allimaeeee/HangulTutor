@@ -56,7 +56,7 @@
                diagnosis: pass ? [] : [{ kc: "vowels", layer: "letters", error_type: "vowel_or_l_substitution", response: "contrast+cue" }],
                drills: pass ? [] : [{ kind: "contrast", type: "vowel", items: [{ text: "어", note: "target" }, { text: "아", note: "what you said" }] }] };
     });
-    return { ok: true, overall_score: 0.6, passed: words.every((w) => w.passed), pass_threshold: 0.6, warnings: [], words,
+    return { ok: true, overall_score: 0.6, passed: words.every((w) => w.passed), pass_threshold: 0.3, warnings: [], words,
              summary: words.map((w) => ({ target: w.ipa, response_ms: w.response_ms, accuracy: w.accuracy, passed: w.passed,
                                          error_category: w.error_category })) };
   }
