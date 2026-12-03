@@ -169,7 +169,7 @@
       const ref = CFG.mock ? null : `${CFG.server}/reference?ipa=${encodeURIComponent(w.ipa)}`;
       const row = (who, can) => `<div style="display:flex;gap:8px;align-items:center"><button data-i="${i}" data-who="${who}"${can ? "" : " disabled"}>▶ ${who === "me" ? "You" : "Example"}</button>` +
         (vis ? `<canvas data-strip="${who}" data-i="${i}" width="420" height="64"></canvas>` : "") + `</div>`;
-      return `<div style="margin:14px 0"><b>${i + 1}. ${w.ipa}</b> accuracy ${(w.accuracy * 100).toFixed(0)}% · ` +
+      return `<div style="margin:14px 0"><b>${i + 1}. ${w.ipa}</b> ` +
         `time before speaking ${w.response_ms == null ? "n/a" : (w.response_ms / 1000).toFixed(1) + " s"} · ${w.passed ? "✔ pass" : "✘ fail"}` +
         `<ul>${(w.feedback || []).map((f) => `<li>${f}</li>`).join("")}</ul>` + drillHtml(w, i) +
         row("me", mine) + row("ref", ref) +
