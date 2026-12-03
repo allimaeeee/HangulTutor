@@ -169,6 +169,27 @@ relying on them: a wrong expected pronunciation will be taught as right.
 real stop/vowel tokens, but needs Hangul→IPA conversion and forced alignment first. YouTube was not used: clips cannot be verified or
 cleanly licensed, and labelling phone boundaries needs listening (the TextGrid review step above is where a human listens).
 
+## Hesitation and filler ("hmm... I don't know...")
+A learner may press Record and talk before the real attempt (or after it). DTW is anchored at both ends, so scoring the whole
+recording would force the filler onto the target's sounds. `pipeline._find_attempt` therefore locates the attempt first:
+the item is split at silences (`word_gap_ms`), every contiguous group of chunks whose length is within `attempt_ratio` of the
+reference is a candidate, each candidate is scored normally, and the best wins. The whole item is always a candidate and is
+kept unless a sub-window beats it by `attempt_margin`, so multi-word items with pauses between words are unchanged.
+(Plain subsequence/open-end DTW was tried first and rejected: it matches the whole reference to a ~150 ms sliver of audio.)
+With "next" click times, all speech inside an item's window is passed on (it used to keep only the run overlapping the window
+most, which could be the filler).
+
+Per word, `timing` now has `onset_ms_abs` = start of the ATTEMPT (so `response_ms` is the time before the attempt, not before the
+"hmm"), `first_sound_ms_abs` (first sound of any kind), `leading_speech_ms` and `trailing_speech_ms` (non-attempt speech
+around it). If an item has several speech chunks and none scores >= `no_attempt_score` (0.50), the word returns
+`no_attempt: true`, score 0, no tokens, and the feedback "I didn't hear an attempt at ...".
+
+Limits: no speech recognition, so a filler that sounds like the target (a nasal "hmm" before ㅁ/ㄴ words) can be absorbed
+into the match. `no_attempt_score` and the candidate-length range are uncalibrated (tuned on synthetic hum/"I don't know"
+filler only); a single speech chunk is never classed as "no attempt", because a wrong attempt scoring low is
+indistinguishable from a hum. Without click times and with several items, a filler chunk still breaks segmentation ("Found N
+spoken chunks but expected n"): send click times.
+
 ## CTA-driven feedback (`hangultutor/cta.py`)
 Feedback follows the cognitive task analysis: learners fail at different layers, so each layer is its own knowledge component
 and gets its own response. Every word in the `/analyze` result carries `feedback` (text), `diagnosis` (error log: `kc`, `layer`,

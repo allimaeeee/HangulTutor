@@ -32,6 +32,12 @@ class Config:
     word_gap_ms: float = 250.0            # silence gap that splits words when no "next" clicks
     click_end_pad_ms: float = 100.0       # speech may trail the "next" click slightly
 
+    # locating the attempt inside an item ("hmm... I don't know..." before/after the real attempt)
+    attempt_ratio: tuple = (0.5, 2.0)     # a candidate's length must be within this range of the reference's length
+    attempt_margin: float = 0.03          # a sub-window must beat the whole item by this much to be chosen
+    attempt_max_candidates: int = 8
+    no_attempt_score: float = 0.50        # several speech chunks and the best scores below this: "no attempt heard" (uncalibrated)
+
     # component weights per token class (renormalised over available metrics)
     weights: dict = field(default_factory=lambda: {
         "vowel":     {"formant": 0.60, "spectral": 0.15, "envelope": 0.10, "duration": 0.15},

@@ -105,13 +105,14 @@ def _word_spans(full, x, n, clicks, cfg):
         for k, end in enumerate(c):
             end = min(end, len(x))
             lo, hi = start, min(len(x), end + pad)
-            # keep the speech run overlapping this click window the most
-            best = max(runs, key=lambda r: max(0, min(r[1], end) - max(r[0], lo)), default=None)
-            if best is None or min(best[1], end) - max(best[0], lo) <= 0:
+            # keep ALL speech overlapping this click window: a filler ("hmm... I don't know") may be longer than the attempt, so
+            # choosing one run here would lose the attempt. _score_word finds the attempt inside the window.
+            inside = [r for r in runs if min(r[1], end) - max(r[0], lo) > 0]
+            if not inside:
                 warn.append({"code": "no_speech", "fatal": False, "msg": f"No speech detected for item {k + 1}."})
                 spans.append((lo, max(lo + hop, end)))
             else:
-                spans.append((max(0, best[0] - int(0.05 * fs)), min(len(x), best[1] + int(0.05 * fs))))
+                spans.append((max(lo, inside[0][0] - int(0.05 * fs)), min(len(x), max(r[1] for r in inside) + int(0.05 * fs))))
             start = end
         return spans, warn
     runs = [(a * hop, b * hop) for a, b in speech_runs(full, cfg.word_gap_ms)]
@@ -135,27 +136,22 @@ def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir,
     runs = speech_runs(sf, 1e9, 30)
     if not runs:
         return {"ipa": ipa_str, "score": 0.0, "passed": False, "error": "No speech detected for this item.", "tokens": [], "feedback": []}
-    a, b = runs[0][0], runs[-1][1]
-    onset_abs_ms = t0_s * 1000 + a * sf.hop_ms                 # when speech actually began, ms from recording start
-    pad = int(20 / cfg.hop_ms)
-    a, b = max(0, a - pad), min(sf.n_frames, b + pad)
-    trimmed = seg[a * sf.hop: b * sf.hop]
-    sf = extract(trimmed, cfg)
-    trimmed, pauses = _squeeze_pauses(trimmed, sf, cfg)           # long between-word pauses must not stretch sounds
-    if pauses:
-        sf = extract(trimmed, cfg)
-
-    best = None
-    for ref in refs:                                           # closest native model wins (voice/size match)
-        r = _score_against(ref, sf, cfg)
-        if best is None or r["score"] > best[0]["score"]:
-            best = (r, ref)
-    res, ref = best
+    att = _find_attempt(seg, sf, refs, cfg)
+    if att is None:                                            # other speech present, none of it resembles the target
+        return {"ipa": ipa_str, "score": 0.0, "passed": False, "tokens": [], "no_attempt": True,
+                "error": "No attempt at this item was heard.",
+                "feedback": [f"I didn't hear an attempt at {ipa_str.strip()}. Listen to the example, then say it when you're ready."],
+                "timing": {"first_sound_ms_abs": round(t0_s * 1000 + runs[0][0] * sf.hop_ms),
+                           "speech_ms": round(sum(b - a for a, b in runs) * sf.hop_ms), "onset_ms_abs": None}}
+    res, ref, trimmed, sf, pauses = att["res"], att["ref"], att["trimmed"], att["sf"], att["pauses"]
+    onset_abs_ms = t0_s * 1000 + att["start_frame"] * att["hop_ms"]      # when the ATTEMPT began, ms from recording start
 
     speech_ms = len(trimmed) / cfg.sample_rate * 1000
     timing = {
         "speech_ms": round(speech_ms), "reference_ms": round(len(ref.audio) / ref.fs * 1000),
         "onset_ms_abs": round(onset_abs_ms),
+        "first_sound_ms_abs": round(t0_s * 1000 + runs[0][0] * att["hop_ms"]),         # first sound of ANY kind
+        "leading_speech_ms": att["leading_ms"], "trailing_speech_ms": att["trailing_ms"],   # speech around the attempt (hesitation / filler)
         "item_ms": round((nominal[1] - nominal[0]) * 1000),
         "pauses": {"count": len(pauses), "total_ms": round(sum(pauses))},
         "duration_score": round(compare._s(abs(math.log(max(speech_ms, 1) / (len(ref.audio) / ref.fs * 1000))), cfg.duration_log_tau), 3),
@@ -191,6 +187,79 @@ def _category(diagnosis, tokens):
     if any(d.get("kc") in ("vowels", "vowel_combos") for d in diagnosis):
         return "vowel"
     return compare.error_category(tokens)
+
+
+def _prepare(seg, cfg):
+    """Trim silence, shorten internal pauses -> (trimmed signal, its features, pause lengths ms, start frame in `seg`) or None."""
+    sf = extract(seg, cfg)
+    runs = speech_runs(sf, 1e9, 30)
+    if not runs:
+        return None
+    a, b = runs[0][0], runs[-1][1]
+    pad = int(20 / cfg.hop_ms)
+    a, b = max(0, a - pad), min(sf.n_frames, b + pad)
+    trimmed = seg[a * sf.hop: b * sf.hop]
+    sf = extract(trimmed, cfg)
+    trimmed, pauses = _squeeze_pauses(trimmed, sf, cfg)           # long between-word pauses must not stretch sounds
+    if pauses:
+        sf = extract(trimmed, cfg)
+    return trimmed, sf, pauses, a
+
+
+def _best_ref(refs, sf, cfg):
+    best = None
+    for ref in refs:                                           # closest native model wins (voice/size match)
+        r = _score_against(ref, sf, cfg)
+        if best is None or r["score"] > best[0]["score"]:
+            best = (r, ref)
+    return best
+
+
+def _find_attempt(seg, sf0, refs, cfg):
+    """Locate the learner's attempt inside an item's audio. "hmm... I don't know..." before or after the real attempt must not
+    be scored as part of it (DTW is anchored at both ends, so it would be forced onto the target's sounds).
+    The item is split at silences (>= cfg.word_gap_ms); every contiguous group of those chunks whose length is plausible for
+    the reference is a candidate; the best-scoring candidate wins. The whole item is always a candidate and is kept unless a
+    sub-window beats it by cfg.attempt_margin, so ordinary multi-word items (pauses between words) are unaffected.
+    -> dict(res, ref, trimmed, sf, pauses, start_frame, hop_ms, leading_ms, trailing_ms) or None (= no attempt heard)."""
+    hop = sf0.hop
+    runs = speech_runs(sf0, cfg.word_gap_ms, 30)
+    whole = (runs[0][0], runs[-1][1]) if runs else None
+    cands = [(0, len(runs) - 1)]
+    if len(runs) > 1:
+        ref_ms = len(refs[0].audio) / refs[0].fs * 1000
+        lo_r, hi_r = cfg.attempt_ratio
+        scored = []
+        for i in range(len(runs)):
+            for j in range(i, len(runs)):
+                if (i, j) == (0, len(runs) - 1):
+                    continue
+                ms = sum((runs[k][1] - runs[k][0]) * sf0.hop_ms for k in range(i, j + 1)) + \
+                     sum(min((runs[k + 1][0] - runs[k][1]) * sf0.hop_ms, 100.0) for k in range(i, j))   # pauses are squeezed to ~100 ms
+                if lo_r <= ms / ref_ms <= hi_r:
+                    scored.append((abs(math.log(ms / ref_ms)), (i, j)))
+        cands += [c for _, c in sorted(scored)[:cfg.attempt_max_candidates]]
+    pad = int(40 / sf0.hop_ms)
+    out = []
+    for (i, j) in cands:
+        lo, hi = max(0, runs[i][0] - pad), min(sf0.n_frames, runs[j][1] + pad)
+        prep = _prepare(seg[lo * hop: hi * hop], cfg)
+        if prep is None:
+            continue
+        trimmed, sf, pauses, a = prep
+        res, ref = _best_ref(refs, sf, cfg)
+        out.append({"res": res, "ref": ref, "trimmed": trimmed, "sf": sf, "pauses": pauses, "start_frame": lo + a,
+                    "hop_ms": sf0.hop_ms, "span": (i, j)})
+    if not out:
+        return None
+    full = out[0]
+    best = max(out, key=lambda c: c["res"]["score"] + (cfg.attempt_margin if c is full else 0.0))
+    if len(runs) > 1 and best["res"]["score"] < cfg.no_attempt_score:
+        return None
+    i, j = best["span"]
+    best["leading_ms"] = round(sum(r[1] - r[0] for r in runs[:i]) * sf0.hop_ms)
+    best["trailing_ms"] = round(sum(r[1] - r[0] for r in runs[j + 1:]) * sf0.hop_ms)
+    return best
 
 
 def _squeeze_pauses(x, f, cfg, min_ms=250.0, keep_ms=100.0):
