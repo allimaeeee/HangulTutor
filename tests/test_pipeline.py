@@ -60,7 +60,7 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(analyze(x, "a", include_visuals=False)["words"][0]["passed"])
         bad = analyze(x, "i", include_visuals=False)["words"][0]
         self.assertFalse(bad["passed"])
-        self.assertTrue(any("closer to /a/" in f for f in bad["feedback"]))
+        self.assertTrue(any("like ㅏ" in f for f in bad["feedback"]))
 
     def test_multi_sound_target(self):
         x, _ = recording(["kʰa"])
@@ -96,8 +96,11 @@ class Pipeline(unittest.TestCase):
         x, _ = recording(["kʰa"])
         r = analyze(x, "kʰa")
         v = r["words"][0]["visuals"]["student"]
-        self.assertTrue(v["waveform"]["max"] and v["spectrogram_db"]["data"] and v["formants_hz"])
+        self.assertTrue(v["waveform"]["max"] and v["formants_hz"])
+        self.assertNotIn("spectrogram_db", v)                      # opt-in: ~1 MB, unused by the learner UI
         json.dumps(r)
+        v2 = analyze(x, "kʰa", include_spectrogram=True)["words"][0]["visuals"]["student"]
+        self.assertTrue(v2["spectrogram_db"]["data"])
 
     def test_wav_roundtrip_decode(self):
         x, _ = recording(["a"])

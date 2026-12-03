@@ -3,9 +3,11 @@
 POST /analyze  JSON:
   { "audio_b64": "<base64 of the MediaRecorder blob: webm/ogg/wav/...>",
     "targets":   ["kʰa", "a", "ɯ"],          // one IPA string per item (single or multi-sound)
-    "next_click_ms": [1800, 3900, 6000] }     // optional; ms since Record was pressed
+    "next_click_ms": [1800, 3900, 6000],      // optional; ms since Record was pressed
+    "hint_level": 1 }                         // optional; attempt number (int or one per item). >=2 explains rules
 -> the JSON produced by hangultutor.analyze (scores, per-token metrics, feedback, visuals).
 GET /reference?ipa=kʰa -> reference WAV (the 'sample recording' shown beside the student's).
+POST /warm {targets:[...]} -> loads those references into the cache (call when a batch starts).
 GET /health
 """
 import argparse
@@ -50,13 +52,27 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b'{"error":"not found"}')
 
     def do_POST(self):
+        if self.path == "/warm":                                      # preload references while the student is speaking
+            try:
+                req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                bad = []
+                for t in req["targets"]:
+                    try:
+                        STORE.get_all(t)
+                    except (ValueError, KeyError):
+                        bad.append(t)
+                return self._send(200, json.dumps({"ok": True, "unavailable": bad}).encode())
+            except (KeyError, ValueError) as e:
+                return self._send(400, json.dumps({"ok": False, "error": str(e)}).encode())
         if self.path != "/analyze":
             return self._send(404, b'{"error":"not found"}')
         try:
             req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
             x, _ = audio.decode(base64.b64decode(req["audio_b64"]), CFG.sample_rate)
             res = analyze(x, req["targets"], req.get("next_click_ms"), STORE, CFG,
-                          include_visuals=req.get("include_visuals", True))
+                          include_visuals=req.get("include_visuals", True),
+                          include_spectrogram=req.get("include_spectrogram", False),
+                          hint_level=req.get("hint_level", 1))
             self._send(200, json.dumps(res, allow_nan=False).encode())
         except (KeyError, ValueError, RuntimeError) as e:
             self._send(400, json.dumps({"ok": False, "error": str(e)}).encode())

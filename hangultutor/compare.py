@@ -206,42 +206,134 @@ def compare_token(tok, ref_feat, ref_span, stu_feat, stu_span, pi, pj, D, scale,
             "details": d, "student_frames": [int(sa), int(sb)], "ref_frames": [int(ra), int(rb)]}
 
 
-def feedback(res, cfg: Config):
-    """Plain-language hints from a token result."""
+# ---------------------------------------------------------------- student-facing feedback
+# Learners do not read IPA, so sounds are named by their Hangul letter and described with mouth/airflow cues.
+# (The earlier IPA wording is kept in ipafeedback.py.)  Sequence: what was right -> one or two things to change
+# (stop contrast plain/aspirated/tense first, then other intelligibility errors) -> a cue -> try again.
+JAMO = {"a": "ㅏ", "ʌ": "ㅓ", "o": "ㅗ", "u": "ㅜ", "ɯ": "ㅡ", "i": "ㅣ", "e": "ㅔ", "ɛ": "ㅐ",
+        "p": "ㅂ", "pʰ": "ㅍ", "p͈": "ㅃ", "t": "ㄷ", "tʰ": "ㅌ", "t͈": "ㄸ", "k": "ㄱ", "kʰ": "ㅋ", "k͈": "ㄲ",
+        "tɕ": "ㅈ", "tɕʰ": "ㅊ", "t͈ɕ": "ㅉ", "s": "ㅅ", "s͈": "ㅆ", "h": "ㅎ", "m": "ㅁ", "n": "ㄴ", "ŋ": "ㅇ (final)",
+        "ɾ": "ㄹ", "l": "ㄹ", "lː": "ㄹ", "ɕ": "ㅅ", "ɕ͈": "ㅆ", "j": "the ‘y’ glide", "w": "the ‘w’ glide"}
+VOWEL_CUE = {
+    "a": "open your mouth wide, like at the doctor",
+    "ʌ": "open your mouth about halfway and relax your lips (don't round them)",
+    "o": "round your lips into a small circle and keep your tongue back",
+    "u": "push your lips forward into a tight circle",
+    "ɯ": "spread your lips flat, like a small smile, with your tongue pulled back",
+    "i": "smile and push your tongue high and forward",
+    "e": "smile slightly with your mouth half-closed",
+    "ɛ": "smile slightly and open your mouth a little more than for ㅔ",
+}
+PLAIN_OF = {"pʰ": "p", "p͈": "p", "tʰ": "t", "t͈": "t", "kʰ": "k", "k͈": "k", "tɕʰ": "tɕ", "t͈ɕ": "tɕ", "s͈": "s"}
+_ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
+
+
+def good_line(names):
+    """'Good: your ㅋ and the ‘y’ glide were right.'"""
+    names = list(dict.fromkeys(names))
+    named = [n if n.startswith("the ") else f"your {n}" for n in names]
+    return f"Good: {' and '.join(named)} {'was' if len(names) == 1 else 'were'} right."
+
+
+def _name(tok):
+    return JAMO.get(ipa.canonical(tok), "this sound")
+
+
+def _where(i, n):
+    if n <= 1:
+        return "this sound"
+    return "the last sound" if i == n - 1 else f"the {_ORD[i] if i < len(_ORD) else 'next'} sound"
+
+
+def _issues(res, where="this sound"):
+    """-> [(priority, message)], lower priority number = matters more for being understood."""
     tok, d, m = res["token"], res["details"], res["metrics"]
     if res["score"] is None:
         return []
-    msgs = []
+    W = where[0].upper() + where[1:]
+    me = _name(tok)
+    out = []
     if d.get("formants_unmeasurable"):
-        msgs.append("could not measure this vowel clearly; please speak a little louder/longer and try again")
+        out.append((8, f"I couldn't hear {where} clearly. Say it a little louder and slower."))
     if "ref_f1f2" in d and m.get("formant", 1) < 0.7:
-        (r1, r2), (s1, s2) = d["ref_f1f2"], d["student_f1f2_normalised"]
-        if s1 > r1 * 1.12:
-            msgs.append("jaw/mouth too open (F1 high)")
-        elif s1 < r1 * 0.88:
-            msgs.append("jaw/mouth too closed (F1 low)")
-        if s2 > r2 * 1.12:
-            msgs.append("tongue too far forward / lips too spread (F2 high)")
-        elif s2 < r2 * 0.88:
-            msgs.append("tongue too far back or lips too rounded (F2 low)")
-        if d.get("sounds_like") and d["sounds_like"] != ipa.canonical(tok):
-            msgs.append(f"this sounded closer to /{d['sounds_like']}/")
+        cue = VOWEL_CUE.get(ipa.canonical(tok))
+        sl = d.get("sounds_like")
+        if sl and sl != ipa.canonical(tok) and sl in JAMO:
+            out.append((2, f"{W} came out like {JAMO[sl]}, but the target is {me}."
+                           + (f" To make {me}, {cue}." if cue else "")))
+        else:
+            (r1, r2), (s1, s2) = d["ref_f1f2"], d["student_f1f2_normalised"]
+            tips = []
+            if s1 > r1 * 1.12:
+                tips.append("close your jaw a little")
+            elif s1 < r1 * 0.88:
+                tips.append("open your jaw a little more")
+            if s2 > r2 * 1.12:
+                tips.append("pull your tongue back and relax your lips")
+            elif s2 < r2 * 0.88:
+                tips.append("move your tongue forward and spread your lips")
+            if tips:
+                out.append((5, f"{W} ({me}) was close, but needs a small change: {' and '.join(tips)}."))
     if "ref_vot_ms" in d and m.get("vot", 1) < 0.7:
         mn = ipa.manner(tok)
         diff = d["student_vot_ms"] - d["ref_vot_ms"]
+        plain = JAMO.get(PLAIN_OF.get(ipa.canonical(tok), ""), "")
         if diff < 0 and mn == "aspirated":
-            msgs.append("add more breath/puff of air after the consonant")
+            out.append((0, f"{W} came out like {plain or 'a softer consonant'}, but the target is {me}, which has a stronger burst of air. "
+                           f"Hold your hand or a strip of paper in front of your mouth: it should move when you say {me}."))
         elif diff > 0 and mn in ("plain", "tense"):
-            msgs.append("too much breath after the consonant; release it more tightly")
+            out.append((0, f"{W} ({me}) had too much puff of air. Tighten your throat and release it sharply; "
+                           f"the paper in front of your mouth should barely move."))
+    if "ref_f0_onset_st" in d and m.get("f0", 1) < 0.6:
+        out.append((1, f"After {where}, start the vowel on a {'higher' if d['ref_f0_onset_st'] > d['student_f0_onset_st'] else 'lower'} "
+                       f"pitch. Korean listeners rely on this pitch, not just the breath, to tell {me} from its look-alikes."))
+    if m.get("voiced", 1) < 0.6:
+        out.append((3, f"{W} ({me}) should be voiced: let your voice hum through your nose the whole time, with no silent gap."))
     if "ref_centroid_hz" in d and m.get("centroid", 1) < 0.6:
         hi = d["student_centroid_hz"] > d["ref_centroid_hz"]
-        msgs.append("consonant sounds too sharp/high-pitched" if hi else "consonant sounds too dull/low")
-    if "ref_f0_onset_st" in d and m.get("f0", 1) < 0.6:
-        msgs.append("start the following vowel on a higher pitch (this consonant should be aspirated/tense)"
-                    if d["ref_f0_onset_st"] > d["student_f0_onset_st"] else
-                    "start the following vowel on a lower pitch (this consonant should be plain/lenis)")
-    if m.get("voiced", 1) < 0.6:
-        msgs.append("this sound should be voiced (hum it through your nose); it sounded like a silent stop")
+        out.append((6, f"{W} ({me}) sounded too {'sharp and hissy' if hi else 'soft and dull'}; "
+                       f"{'relax the air and make it gentler' if hi else 'push the air more firmly past your tongue'}."))
     if m.get("duration", 1) < 0.6:
-        msgs.append("sound is too long" if d["duration_ratio"] > 1 else "sound is too short")
-    return msgs
+        out.append((7, f"{W} ({me}) was too long; make it quicker." if d["duration_ratio"] > 1
+                    else f"{W} ({me}) was too short; hold it a little longer."))
+    return out
+
+
+def feedback(res, cfg: Config):
+    """Per-token hints in plain language, most important first (no IPA)."""
+    return [msg for _, msg in sorted(_issues(res), key=lambda p: p[0])]
+
+
+def word_feedback(tokens, max_issues=2):
+    """Student-facing list for one item: what was right, then at most `max_issues` things to fix, then the retry prompt."""
+    n = len(tokens)
+    issues = []
+    for i, t in enumerate(tokens):
+        issues += _issues(t, _where(i, n))
+    if not issues:
+        return []
+    issues.sort(key=lambda p: p[0])
+    right = [_name(t["token"]) for t in tokens if t["ok"] and t["score"] is not None and not _issues(t)]
+    right = [r for r in right if r != "this sound"]
+    out = []
+    if right:
+        out.append(good_line(right))
+    out += [msg for _, msg in issues[:max_issues]]
+    out.append("Listen to the example again, then try once more.")
+    return out
+
+
+# What CTAT sees for a failed item: "fail:<category>", so the behavior graph can hold one buggy edge per category.
+# aspiration/pitch are the plain-aspirated-tense stop contrast (the main target); the rest follow feedback priority.
+CATEGORIES = ("aspiration", "pitch", "vowel", "voicing", "other")
+_PRIORITY_CATEGORY = {0: "aspiration", 1: "pitch", 2: "vowel", 3: "voicing", 5: "vowel"}
+
+
+def error_category(tokens):
+    """Category of the most important problem in an item (same ordering as word_feedback); 'other' if none is specific."""
+    issues = []
+    for i, t in enumerate(tokens):
+        issues += _issues(t, _where(i, len(tokens)))
+    if not issues:
+        return "other"
+    return _PRIORITY_CATEGORY.get(min(p for p, _ in issues), "other")

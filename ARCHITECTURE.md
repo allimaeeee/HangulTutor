@@ -169,6 +169,29 @@ relying on them: a wrong expected pronunciation will be taught as right.
 real stop/vowel tokens, but needs Hangul→IPA conversion and forced alignment first. YouTube was not used: clips cannot be verified or
 cleanly licensed, and labelling phone boundaries needs listening (the TextGrid review step above is where a human listens).
 
+## CTA-driven feedback (`hangultutor/cta.py`)
+Feedback follows the cognitive task analysis: learners fail at different layers, so each layer is its own knowledge component
+and gets its own response. Every word in the `/analyze` result carries `feedback` (text), `diagnosis` (error log: `kc`, `layer`,
+`error_type`, `bug_candidates`, `hint_level`), `drills` and `rule_environments`.
+
+| CTA error type | KC | Detected from | Tutor response |
+|---|---|---|---|
+| English anchor mismatch (ㅊ as "J", ㅍ as "M") | letters | failed consonant with a look-alike partner (ㅊ/ㅈ, ㅍ/ㅁ, ㅌ/ㄷ, ㅂ/ㅁ) | `contrast` drill (차 vs 자) + audio, plus the stop-contrast hint |
+| Missed / over-applied rule | R1, R2, R3 | failed (or, for R1, marginal-formant) first sound of the syllable after a rule junction | attempt 1: cue without naming the rule ("look at the sound before ㄹ"); attempt >= 2: the explanation with the respelling (편리 → 펼리); `contrast` drill 연락 vs 종로 (R1 vs R2 interleaved) |
+| Vowel / ㄹ substitution | vowels, R7 | `sounds_like` != target vowel; failed ㄹ tap | mouth-position cue + `contrast` drill (어 vs 아); "flap, not the English r" |
+| Vowel combinations | vowel_combos | failed glide/vowel in 워/와, 원/완 , ㅕ/ㅑ, ㅠ/ㅛ | `contrast` drill (워 vs 와) + cue for the vowel after the glide |
+| No re-chunking | rechunk | word >= 1.4x the reference length or a pause inside a multi-syllable word | `reread` drill: say it again as one word, with the reference duration as the time to beat |
+
+The tutor sends `hint_level` (attempt number, int or one per item) in `/analyze`; a word with a rule or combination error no longer
+passes. R1 failures list both `missed_rule` and `over_applied_R2` in `bug_candidates`: the audio cannot separate them, and the
+hint (look at the sound before ㄹ, then the deciding step) is the same for both.
+
+**Limitation: rule errors the audio cannot hear.** Nasal formants are skipped on purpose and token length comes from the DTW
+alignment, so a tap/[l] said where the target is [n] (심리 → "심리", R2) passes. Each entry of `rule_environments` has
+`verifiable: false` for these (R2, and R3 when the moved onset is a nasal/tap): the tutor should show the cue BEFORE the
+attempt for them rather than wait for an error it cannot detect. Not built: the placement diagnostic and error-log-driven word
+selection (the `diagnosis` list is the input for that); thresholds are uncalibrated on learner speech.
+
 ## CTAT integration (`ctat/`)
 `ctat/hangul_recorder.js` + `ctat/demo.html`: Start recording / Next word buttons, one upload per batch, feedback shown only at
 the end of the batch. Student metrics per word (`summary[]` in the response): `response_ms` (time from Start or the previous

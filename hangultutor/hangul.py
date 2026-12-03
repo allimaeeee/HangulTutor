@@ -56,6 +56,7 @@ class _Syl:
         self.v = v
         self.f = f
         self.coda = _CODA[f]                        # class: '', k t p n l m ŋ
+        self.ch = ch
         self.word_initial = word_initial
         self.after_space = after_space
         self.has_h = f in (6, 15, 27)
@@ -121,15 +122,18 @@ def _apply_rules(syls):
             s.vowel = "i"
 
 
-def to_ipa(text: str) -> str:
-    """Hangul word/phrase/sentence -> IPA. Spaces are kept (the tokenizer ignores them); non-Hangul characters pass through,
-    so mixed input like "카 ta" works. Rules apply inside a word; liaison also crosses spaces."""
+def pieces(text: str):
+    """Like to_ipa, but returns [(syllable_or_None, ipa_piece)] in order: one entry per Hangul syllable (its surface IPA),
+    and one per pass-through chunk (IPA text, space, punctuation) with None. ''.join(ipa) == to_ipa(text). Lets callers map
+    IPA tokens back to the syllable they came from (used for rule-specific tutor feedback)."""
     out, run = [], []                           # run: syllables of the current uninterrupted Hangul stretch
 
     def flush():
         for s in run:
             onset, vowel = _palatal_fix(s.onset, s.vowel)
-            out.append((" " if s.after_space and out else "") + onset + vowel + _CODA_IPA[s.coda])
+            if s.after_space and out:
+                out.append((None, " "))
+            out.append((s.ch, onset + vowel + _CODA_IPA[s.coda]))
         run.clear()
 
     new_word, after_space = True, False
@@ -141,11 +145,17 @@ def to_ipa(text: str) -> str:
             if run:
                 after_space = True
             else:
-                out.append(" ")
+                out.append((None, " "))
             new_word = True
         else:                                   # IPA or punctuation: ends the Hangul stretch
             _apply_rules(run); flush()
-            out.append(ch)
+            out.append((None, ch))
             new_word, after_space = True, False
     _apply_rules(run); flush()
-    return "".join(out)
+    return out
+
+
+def to_ipa(text: str) -> str:
+    """Hangul word/phrase/sentence -> IPA. Spaces are kept (the tokenizer ignores them); non-Hangul characters pass through,
+    so mixed input like "카 ta" works. Rules apply inside a word; liaison also crosses spaces."""
+    return "".join(p for _, p in pieces(text))

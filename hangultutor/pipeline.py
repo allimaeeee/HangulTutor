@@ -4,7 +4,7 @@ import os
 
 import numpy as np
 
-from . import audio, compare
+from . import audio, compare, cta
 from . import ipa as ipa_mod
 from .config import Config
 from .features import extract, noise_snr_db, praat_available, speech_runs, waveform_peaks
@@ -17,17 +17,22 @@ def analyze_file(path, targets, **kw):
     return analyze(x, targets, **kw)
 
 
-def analyze(x, targets, next_click_ms=None, store=None, cfg=None, out_dir=None, include_visuals=True):
+def analyze(x, targets, next_click_ms=None, store=None, cfg=None, out_dir=None, include_visuals=True, include_spectrogram=False,
+            hint_level=1):
     """
     x            mono float samples at cfg.sample_rate (use audio.decode / audio.load)
     targets      list of IPA strings, one per word/item, in the order spoken. A string may hold one
                  sound ("a") or several ("kʰa", "tɕʰʌ.ɾɯm"). A bare str is treated as one target.
     next_click_ms  ms from the moment recording started to each "next" click (end of each item).
                  If omitted the recording is split on silence.
+    hint_level   attempt number for these items (int, or one int per target): 1 = first try, >=2 = learner already failed
+                 the item. Rule errors get a cue that does not name the rule at 1 and the explanation at >=2 (see cta.py).
     """
     cfg = cfg or Config()
     store = store or ReferenceStore(cfg=cfg)
     targets = [targets] if isinstance(targets, str) else list(targets)
+    levels = list(hint_level) if isinstance(hint_level, (list, tuple)) else [hint_level] * len(targets)
+    levels = (levels + [1] * len(targets))[:len(targets)]
     x = np.asarray(x, np.float32)
     fs = cfg.sample_rate
     full = extract(x, cfg)
@@ -43,7 +48,7 @@ def analyze(x, targets, next_click_ms=None, store=None, cfg=None, out_dir=None, 
     words = []
     for k, (ipa_str, (t0, t1)) in enumerate(zip(targets, spans)):
         words.append(_score_word(ipa_str, x[t0:t1], t0 / fs, cfg, store, out_dir, k, include_visuals,
-                                 nominal=(t0 / fs, t1 / fs)))
+                                 nominal=(t0 / fs, t1 / fs), spectrogram=include_spectrogram, hint_level=levels[k]))
     if cfg.formant_backend != "lpc" and not praat_available() and any(
             str(w.get("reference_source", "")).startswith("recording") for w in words):
         warnings.append({"code": "no_praat", "fatal": False, "msg": "Real reference recordings are in use but "
@@ -62,7 +67,8 @@ def analyze(x, targets, next_click_ms=None, store=None, cfg=None, out_dir=None, 
     return {"ok": True, "overall_score": round(overall, 3), "passed": bool(ok_words) and all(w["passed"] for w in ok_words),
             "pass_threshold": cfg.pass_threshold,
             "summary": [{"target": w["ipa"], "response_ms": w.get("response_ms"), "accuracy": w.get("accuracy"),
-                         "passed": w["passed"]} for w in words],
+                         "passed": w["passed"],
+                         "error_category": w.get("error_category") or (None if w["passed"] else "other")} for w in words],
             "words": words, "warnings": warnings,
             "notes": ["Scores are similarity to the stored reference, not a calibrated native-likeness probability."]}
 
@@ -120,7 +126,7 @@ def _word_spans(full, x, n, clicks, cfg):
 
 
 # ------------------------------------------------------------------ one word / item
-def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir, k, visuals, nominal):
+def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir, k, visuals, nominal, spectrogram=False, hint_level=1):
     try:
         refs = store.get_all(ipa_str)
     except (ValueError, KeyError) as e:
@@ -160,19 +166,31 @@ def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir,
 
     score = res["score"]
     passed = score >= cfg.pass_threshold and all(t["ok"] for t in res["tokens"])
+    tutor = cta.tutor_feedback(ipa_str, res["tokens"], timing, bool(passed), hint_level)
+    passed = tutor["passed"]
     out = {"ipa": ipa_str, "tokens_parsed": ref.tokens, "score": round(score, 3), "passed": bool(passed),
            "reference_source": ref.source, "tokens": res["tokens"], "timing": timing,
-           "feedback": [f"/{t['token']}/: {m}" for t in res["tokens"] for m in t["feedback"]]}
+           "feedback": tutor["feedback"], "diagnosis": tutor["diagnosis"], "drills": tutor["drills"],
+           "rule_environments": tutor["rule_environments"],
+           "error_category": None if passed else _category(tutor["diagnosis"], res["tokens"])}
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         sp, rp = os.path.join(out_dir, f"item{k}_student.wav"), os.path.join(out_dir, f"item{k}_reference.wav")
         audio.write_wav(sp, trimmed, cfg.sample_rate); audio.write_wav(rp, ref.audio, ref.fs)
         out["audio"] = {"student": sp, "reference": rp}
     if visuals:
-        out["visuals"] = {"student": _visual(trimmed, sf, [(t["token"], *t["student_frames"]) for t in res["tokens"]], cfg),
-                          "reference": _visual(ref.audio, ref.feat, ref.spans, cfg),
+        out["visuals"] = {"student": _visual(trimmed, sf, [(t["token"], *t["student_frames"]) for t in res["tokens"]], cfg, spectrogram),
+                          "reference": _visual(ref.audio, ref.feat, ref.spans, cfg, spectrogram),
                           "alignment_path": res["path"]}
     return out
+
+
+def _category(diagnosis, tokens):
+    """The 'fail:<category>' suffix CTAT sees: aspiration | pitch | vowel | voicing | other (see compare.CATEGORIES).
+    A CTA vowel diagnosis wins; otherwise the most important acoustic problem."""
+    if any(d.get("kc") in ("vowels", "vowel_combos") for d in diagnosis):
+        return "vowel"
+    return compare.error_category(tokens)
 
 
 def _squeeze_pauses(x, f, cfg, min_ms=250.0, keep_ms=100.0):
@@ -234,14 +252,16 @@ def _first_formant_ms(f):
     return float(ok[0] * f.hop_ms) if len(ok) else None
 
 
-def _visual(x, f, spans, cfg):
-    spec = f.spec_db[: f.spec_db.shape[0]]
-    return {
+def _visual(x, f, spans, cfg, spectrogram=False):
+    v = {
         "sample_rate": cfg.sample_rate, "hop_ms": f.hop_ms, "duration_s": round(len(x) / cfg.sample_rate, 3),
         "waveform": waveform_peaks(x),
         "envelope_db": np.round(f.energy_db, 1).tolist(),
-        "spectrogram_db": {"freq_hz_max": cfg.sample_rate / 2, "data": np.round(spec, 0).astype(int).tolist()},
         "formants_hz": [[None if not math.isfinite(v) else round(float(v)) for v in row] for row in f.formants],
         "f0_hz": [None if not math.isfinite(v) else round(float(v)) for v in f.f0],
-        "token_frames": [{"token": t, "start": int(a), "end": int(b)} for t, a, b in spans],
+        "token_frames": [{"token": t, "label": compare.JAMO.get(ipa_mod.canonical(t), ""), "start": int(a), "end": int(b)}
+                         for t, a, b in spans],
     }
+    if spectrogram:                                            # ~1 MB per 4 s of audio: beginners don't use it, so opt-in
+        v["spectrogram_db"] = {"freq_hz_max": cfg.sample_rate / 2, "data": np.round(f.spec_db, 0).astype(int).tolist()}
+    return v
