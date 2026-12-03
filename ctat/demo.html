@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Hangul recorder demo</title>
+<label><input type="checkbox" id="mock" checked> Mock mode (no microphone / server)</label>
+<h3 id="prompt"></h3>
+<button id="start">Start recording</button> <button id="next" disabled>Next word</button>
+<div id="out"></div>
+<script src="hangul_recorder.js"></script>
+<script>
+  const words = ["연락", "일년", "신라", "종로"];                 // Hangul and/or IPA, as sent by the tutor
+  let r;
+  const make = () => (r = new HangulRecorder(words, { config: { mock: mock.checked }, onResult: (res) => renderBatchFeedback(res, out) }));
+  const show = () => (prompt.textContent = words[r.index] || "Analysing…");
+  start.onclick = async () => { mock.disabled = true; make(); await r.start(); start.disabled = true; next.disabled = false; show(); };
+  next.onclick = () => { r.next(); show(); if (r.index >= words.length) next.disabled = true; };
+</script>

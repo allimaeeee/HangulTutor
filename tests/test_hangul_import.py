@@ -48,7 +48,9 @@ class PronunciationRules(unittest.TestCase):
              "같이": "katɕʰi", "굳이": "kutɕi", "신라": "ɕilːa", "칼날": "kʰalːal", "입학": "ipʰak̚", "못해": "motʰɛ",
              "읽고": "ilk͈o", "읽어": "ilkʌ", "값이": "kap̚ɕ͈i", "없어요": "ʌp̚s͈ʌjo", "앉아": "antɕa", "심리": "ɕimni",
              "종로": "tɕoŋno", "국립": "kuŋnip̚", "놓는": "nonnɯn", "음악": "ɯmak̚", "먹어요": "mʌkʌjo", "있다": "it̚t͈a",
-             "옷이": "oɕi", "밖에": "pak͈e", "희": "hi", "의": "ɰi", "한국 어": "hanku kʌ"}
+             "옷이": "oɕi", "밖에": "pak͈e", "희": "hi", "의": "ɰi", "한국 어": "hanku kʌ",
+             "연락": "jʌlːak̚", "일년": "ilːjʌn", "어려워요": "ʌɾjʌwʌjo", "한국어": "hankukʌ",
+             "국립공원": "kuŋnip̚k͈oŋwʌn"}
 
     def test_rules(self):
         for h, i in self.CASES.items():

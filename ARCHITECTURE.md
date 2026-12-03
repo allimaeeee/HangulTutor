@@ -168,3 +168,12 @@ relying on them: a wrong expected pronunciation will be taught as right.
 [Zeroth-Korean](https://www.openslr.org/40) (CC BY 4.0, ~115 native speakers, ~10 GB) would give real Korean speech to calibrate thresholds and to cut
 real stop/vowel tokens, but needs Hangul→IPA conversion and forced alignment first. YouTube was not used: clips cannot be verified or
 cleanly licensed, and labelling phone boundaries needs listening (the TextGrid review step above is where a human listens).
+
+## CTAT integration (`ctat/`)
+`ctat/hangul_recorder.js` + `ctat/demo.html`: Start recording / Next word buttons, one upload per batch, feedback shown only at
+the end of the batch. Student metrics per word (`summary[]` in the response): `response_ms` (time from Start or the previous
+Next until speech begins; unknown for items after the first when no click times are sent) and `accuracy` (0-1 score).
+Each word is reported to the behavior graph as `pass` / `fail` (hard fail, no partial credit), plus `wordN_response_ms` and
+`wordN_accuracy`. The CTAT call (`CTATCommShell.commShell.processComponentAction`) is UNTESTED against a live tutor.
+Mock mode: `ctat/demo.html` ships with "Mock mode" ticked (`config: {mock: true}`): no microphone or server, canned
+`/analyze`-shaped results (odd items pass, even items fail) so the CTAT wiring and behavior graph can be tested alone.

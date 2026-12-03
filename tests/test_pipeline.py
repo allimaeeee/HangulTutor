@@ -150,6 +150,22 @@ class LongerUtterances(unittest.TestCase):
         self.assertGreater(w["timing"]["speech_ms"], 1600)
 
 
+class StudentMetrics(unittest.TestCase):
+    def test_response_time_and_accuracy_per_word(self):
+        x, clicks = recording(["ka", "mi"], gap=0.6, lead=1.2)       # 1.2 s before item 1, 0.3 s after click 1
+        r = analyze(x, ["ka", "mi"], next_click_ms=clicks, include_visuals=False)
+        a, b = r["summary"]
+        self.assertAlmostEqual(a["response_ms"], 1200, delta=120)
+        self.assertAlmostEqual(b["response_ms"], 300, delta=120)
+        self.assertTrue(0 <= a["accuracy"] <= 1 and a["passed"] and b["passed"])
+
+    def test_response_time_unknown_without_clicks(self):
+        x, _ = recording(["ka", "mi"], gap=0.6, lead=0.5)
+        r = analyze(x, ["ka", "mi"], include_visuals=False)
+        self.assertIsNotNone(r["summary"][0]["response_ms"])
+        self.assertIsNone(r["summary"][1]["response_ms"])
+
+
 class Level3(unittest.TestCase):
     """Hangul words/phrases/sentences, pauses between words, pronunciation rules."""
     S1, S2 = "저는 한국어를 공부해요", "국물이 맛있어요"

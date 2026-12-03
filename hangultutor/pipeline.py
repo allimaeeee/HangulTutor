@@ -49,10 +49,21 @@ def analyze(x, targets, next_click_ms=None, store=None, cfg=None, out_dir=None, 
         warnings.append({"code": "no_praat", "fatal": False, "msg": "Real reference recordings are in use but "
                          "praat-parselmouth is not installed: the built-in formant tracker is unreliable on real voices. "
                          "pip install praat-parselmouth"})
+    starts = [0.0] + [float(c) for c in (next_click_ms or [])][:max(0, len(targets) - 1)]
+    for k, w in enumerate(words):
+        # student metrics for the tutor: time from the item's start (Record press, or the previous 'next' click)
+        # until speech begins, and accuracy of the word. Without click times only the first item has a known start.
+        onset = (w.get("timing") or {}).get("onset_ms_abs")
+        known = onset is not None and (next_click_ms or k == 0) and k < len(starts)
+        w["response_ms"] = max(0, round(onset - starts[k])) if known else None
+        w["accuracy"] = w.get("score")
     ok_words = [w for w in words if w.get("score") is not None]
     overall = float(np.mean([w["score"] for w in ok_words])) if ok_words else 0.0
     return {"ok": True, "overall_score": round(overall, 3), "passed": bool(ok_words) and all(w["passed"] for w in ok_words),
-            "pass_threshold": cfg.pass_threshold, "words": words, "warnings": warnings,
+            "pass_threshold": cfg.pass_threshold,
+            "summary": [{"target": w["ipa"], "response_ms": w.get("response_ms"), "accuracy": w.get("accuracy"),
+                         "passed": w["passed"]} for w in words],
+            "words": words, "warnings": warnings,
             "notes": ["Scores are similarity to the stored reference, not a calibrated native-likeness probability."]}
 
 
@@ -119,6 +130,7 @@ def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir,
     if not runs:
         return {"ipa": ipa_str, "score": 0.0, "passed": False, "error": "No speech detected for this item.", "tokens": [], "feedback": []}
     a, b = runs[0][0], runs[-1][1]
+    onset_abs_ms = t0_s * 1000 + a * sf.hop_ms                 # when speech actually began, ms from recording start
     pad = int(20 / cfg.hop_ms)
     a, b = max(0, a - pad), min(sf.n_frames, b + pad)
     trimmed = seg[a * sf.hop: b * sf.hop]
@@ -137,7 +149,7 @@ def _score_word(ipa_str, seg, t0_s, cfg: Config, store: ReferenceStore, out_dir,
     speech_ms = len(trimmed) / cfg.sample_rate * 1000
     timing = {
         "speech_ms": round(speech_ms), "reference_ms": round(len(ref.audio) / ref.fs * 1000),
-        "latency_ms_after_item_start": round(max(0.0, a * sf.hop_ms)),
+        "onset_ms_abs": round(onset_abs_ms),
         "item_ms": round((nominal[1] - nominal[0]) * 1000),
         "pauses": {"count": len(pauses), "total_ms": round(sum(pauses))},
         "duration_score": round(compare._s(abs(math.log(max(speech_ms, 1) / (len(ref.audio) / ref.fs * 1000))), cfg.duration_log_tau), 3),
