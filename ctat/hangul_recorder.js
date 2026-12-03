@@ -19,9 +19,9 @@
   // ---- report to CTAT. Behavior graph: edge 'pass' = correct; anything else (incl. 'fail:<category>') = incorrect => hard fail.
   function CTAT_SEND(selection, input) {
     const shell = root.CTATCommShell && root.CTATCommShell.commShell;
-    if (shell && root.CTATSAI) {
-      shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)));
-    } else console.log("[no CTAT] ", selection, "=", input);
+    if (shell && typeof shell.gradeSAI === "function") shell.gradeSAI(selection, CFG.action, String(input));   // same call the old tutor uses
+    else if (shell && root.CTATSAI) shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)));
+    else console.log("[no CTAT] ", selection, "=", input);
   }
 
   // ---- junction vocabulary for ctat/hangul_tutor.nools (StudentValues.input, reported as <word>_junction) ----------
