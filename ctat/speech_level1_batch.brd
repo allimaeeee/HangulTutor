@@ -1,0 +1,1726 @@
+<?xml version="1.0" standalone="yes"?>
+<stateGraph firstCheckAllStates="true" caseInsensitive="true" unordered="true" lockWidget="true" hintPolicy="Use Both Kinds of Bias" version="4.0" suppressStudentFeedback="Show All Feedback" highlightRightSelection="true" confirmDone="false" startStateNodeName="%(startStateNodeName)%" tutorType="Example-tracing Tutor">
+<startNodeMessages>
+<message> <verb>NotePropertySet</verb> <properties> <MessageType>StartProblem</MessageType> <ProblemName>empty</ProblemName> </properties> </message>
+<message> <verb>NotePropertySet</verb> <properties> <MessageType>StartStateEnd</MessageType> </properties> </message>
+</startNodeMessages>
+<node locked="false" doneState="false">
+<text>empty</text>
+<uniqueID>1</uniqueID>
+<dimension>
+<x>360</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state2</text>
+<uniqueID>2</uniqueID>
+<dimension>
+<x>360</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state3</text>
+<uniqueID>3</uniqueID>
+<dimension>
+<x>360</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state4</text>
+<uniqueID>4</uniqueID>
+<dimension>
+<x>360</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state5</text>
+<uniqueID>5</uniqueID>
+<dimension>
+<x>360</x>
+<y>402</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state6</text>
+<uniqueID>6</uniqueID>
+<dimension>
+<x>360</x>
+<y>502</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state7</text>
+<uniqueID>7</uniqueID>
+<dimension>
+<x>360</x>
+<y>602</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state8</text>
+<uniqueID>8</uniqueID>
+<dimension>
+<x>560</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state9</text>
+<uniqueID>9</uniqueID>
+<dimension>
+<x>710</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state10</text>
+<uniqueID>10</uniqueID>
+<dimension>
+<x>860</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state11</text>
+<uniqueID>11</uniqueID>
+<dimension>
+<x>1010</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state12</text>
+<uniqueID>12</uniqueID>
+<dimension>
+<x>1160</x>
+<y>2</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state13</text>
+<uniqueID>13</uniqueID>
+<dimension>
+<x>560</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state14</text>
+<uniqueID>14</uniqueID>
+<dimension>
+<x>710</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state15</text>
+<uniqueID>15</uniqueID>
+<dimension>
+<x>860</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state16</text>
+<uniqueID>16</uniqueID>
+<dimension>
+<x>1010</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state17</text>
+<uniqueID>17</uniqueID>
+<dimension>
+<x>1160</x>
+<y>102</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state18</text>
+<uniqueID>18</uniqueID>
+<dimension>
+<x>560</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state19</text>
+<uniqueID>19</uniqueID>
+<dimension>
+<x>710</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state20</text>
+<uniqueID>20</uniqueID>
+<dimension>
+<x>860</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state21</text>
+<uniqueID>21</uniqueID>
+<dimension>
+<x>1010</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state22</text>
+<uniqueID>22</uniqueID>
+<dimension>
+<x>1160</x>
+<y>202</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state23</text>
+<uniqueID>23</uniqueID>
+<dimension>
+<x>560</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state24</text>
+<uniqueID>24</uniqueID>
+<dimension>
+<x>710</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state25</text>
+<uniqueID>25</uniqueID>
+<dimension>
+<x>860</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state26</text>
+<uniqueID>26</uniqueID>
+<dimension>
+<x>1010</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state27</text>
+<uniqueID>27</uniqueID>
+<dimension>
+<x>1160</x>
+<y>302</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state28</text>
+<uniqueID>28</uniqueID>
+<dimension>
+<x>560</x>
+<y>402</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state29</text>
+<uniqueID>29</uniqueID>
+<dimension>
+<x>710</x>
+<y>402</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state30</text>
+<uniqueID>30</uniqueID>
+<dimension>
+<x>860</x>
+<y>402</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state31</text>
+<uniqueID>31</uniqueID>
+<dimension>
+<x>1010</x>
+<y>402</y>
+</dimension>
+</node>
+<node locked="false" doneState="false">
+<text>state32</text>
+<uniqueID>32</uniqueID>
+<dimension>
+<x>1160</x>
+<y>402</y>
+</dimension>
+</node>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>1</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>48d7ca7d-fed8-4fdb-ac4d-fb18d60a3dc3</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[pass]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text><![CDATA[ㄱ consonant]]></text>
+<indicator>-1</indicator>
+</rule>
+<rule>
+<text><![CDATA[ㅏ vowels]]></text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>2</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>2</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e718086e-6b1a-4f01-8db2-f2e5fb82dcf9</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:aspiration]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>8</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>3</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>84bfd56c-14f5-4e9c-a6b6-d512fa825e9d</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:pitch]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>9</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>4</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>dec0d68f-2823-4ad6-9df7-ae9ea436edb2</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:vowel]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>10</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>5</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>73f67968-fc09-4348-838d-d9198f3f0289</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:voicing]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>11</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>6</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e1e9dc7a-db42-40ad-b610-5947ec94eaf0</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:other]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>1</sourceID>
+<destID>12</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>7</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e599b51e-2bbb-4adf-b304-b5c5c4d0c825</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[pass]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text><![CDATA[ㄱ consonant]]></text>
+<indicator>-1</indicator>
+</rule>
+<rule>
+<text><![CDATA[ㅑ vowels]]></text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>3</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>8</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>4bb26eca-ed49-4695-b761-53de7847c329</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:aspiration]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>13</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>9</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>a5c84a2f-7e56-44c7-8ad9-46b186212229</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:pitch]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>14</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>10</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>f94c8c1a-7e39-4510-84c3-24cacd7e5276</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:vowel]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>15</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>11</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>b75eb1b5-408a-4f29-b9d8-7436975bab24</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:voicing]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>16</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>12</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>7499eb5b-6ea9-45f7-b82f-c6ac77ab67f8</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:other]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>2</sourceID>
+<destID>17</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>13</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>24aef5a5-7ce0-4978-b23a-356e57a9e809</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[pass]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text><![CDATA[ㄹ consonant]]></text>
+<indicator>-1</indicator>
+</rule>
+<rule>
+<text><![CDATA[ㅣ vowels]]></text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>4</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>14</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>5e48e2cd-44c3-48d0-8505-d42d3f6b2d09</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:aspiration]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>18</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>15</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>9a1e828a-b7ff-43fe-a4c0-5abaa6c946cc</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:pitch]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>19</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>16</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c5d4b021-0f2e-4ecf-8472-06e853128521</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:vowel]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>20</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>17</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>17318053-8710-4425-a092-d40fe5450a09</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:voicing]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>21</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>18</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>01f80bea-e415-42c2-af76-0e6a47159ed8</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:other]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>3</sourceID>
+<destID>22</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>19</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>42bae972-4318-434b-9fdf-cd8f3224322f</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[pass]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text><![CDATA[ㅇ consonant]]></text>
+<indicator>-1</indicator>
+</rule>
+<rule>
+<text><![CDATA[ㅕ vowels]]></text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>5</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>20</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>0964c8e1-f3cb-4e8e-8fe6-ba841ba2d323</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:aspiration]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>23</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>21</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>76a0229a-50a4-4f84-9467-964235480a35</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:pitch]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>24</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>22</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>150919f3-8a47-461b-9382-d353729f09bb</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:vowel]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>25</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>23</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>b2699f9d-3b34-4b5f-a681-02230a08c9e1</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:voicing]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>26</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>24</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>9215dc76-79e8-4903-a939-f93ca612b311</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:other]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>4</sourceID>
+<destID>27</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>25</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>4b4aaf17-ecdf-415e-b33e-006d08083dbb</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[pass]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text><![CDATA[ㅅ consonant]]></text>
+<indicator>-1</indicator>
+</rule>
+<rule>
+<text><![CDATA[ㅣ vowels]]></text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>6</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>26</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>70972ca3-bc8e-439c-acdc-95bbcd4b5ec2</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:aspiration]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>28</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>27</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>73ed53b0-6fa1-46ac-b289-c03012df048f</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:pitch]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>29</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>28</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>9f81335b-5a2c-4ca2-ab97-d2f9114adb4c</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:vowel]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>30</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>29</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e04eb772-415c-4cc3-9553-e29dcd4a6c09</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:voicing]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>31</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="false" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>30</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>b7499fe2-c651-4c5c-9075-5ed035de1786</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Buggy Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[UpdateTextField]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[fail:other]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>5</sourceID>
+<destID>32</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<edge>
+<actionLabel preferPathMark="true" minTraversals="1" maxTraversals="1">
+<studentHintRequest></studentHintRequest>
+<stepSuccessfulCompletion></stepSuccessfulCompletion>
+<stepStudentError></stepStudentError>
+<uniqueID>31</uniqueID>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>5496bd94-bc8d-4dca-96a0-7f2d8cf3576f</transaction_id><Selection><value>done</value></Selection><Action><value>ButtonPressed</value></Action><Input><value><![CDATA[-1]]></value></Input></properties></message>
+<buggyMessage></buggyMessage>
+<successMessage></successMessage>
+<hintMessage><![CDATA[Press Done when you have recorded every syllable.]]></hintMessage>
+<callbackFn></callbackFn>
+<actionType>Correct Action</actionType>
+<oldActionType>Correct Action</oldActionType>
+<checkedStatus>Never Checked</checkedStatus>
+<matchers Concatenation="true">
+<Selection>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[done]]></matcherParameter>
+</matcher>
+</Selection>
+<Action>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[ButtonPressed]]></matcherParameter>
+</matcher>
+</Action>
+<Input>
+<matcher>
+<matcherType>ExactMatcher</matcherType>
+<matcherParameter name="single"><![CDATA[-1]]></matcherParameter>
+</matcher>
+</Input>
+<Actor linkTriggered="false">Student</Actor>
+</matchers>
+</actionLabel>
+<preCheckedStatus>No-Applicable</preCheckedStatus>
+<rule>
+<text>unnamed</text>
+<indicator>-1</indicator>
+</rule>
+<sourceID>6</sourceID>
+<destID>7</destID>
+<traversalCount>0</traversalCount>
+</edge>
+<productionRule>
+<ruleName><![CDATA[ㄱ]]></ruleName>
+<productionSet><![CDATA[consonant]]></productionSet>
+<label><![CDATA[ㄱ]]></label>
+<description><![CDATA[ㄱ consonant]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㄹ]]></ruleName>
+<productionSet><![CDATA[consonant]]></productionSet>
+<label><![CDATA[ㄹ]]></label>
+<description><![CDATA[ㄹ consonant]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅇ]]></ruleName>
+<productionSet><![CDATA[consonant]]></productionSet>
+<label><![CDATA[ㅇ]]></label>
+<description><![CDATA[ㅇ consonant]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅅ]]></ruleName>
+<productionSet><![CDATA[consonant]]></productionSet>
+<label><![CDATA[ㅅ]]></label>
+<description><![CDATA[ㅅ consonant]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅏ]]></ruleName>
+<productionSet><![CDATA[vowels]]></productionSet>
+<label><![CDATA[ㅏ]]></label>
+<description><![CDATA[ㅏ vowels]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅑ]]></ruleName>
+<productionSet><![CDATA[vowels]]></productionSet>
+<label><![CDATA[ㅑ]]></label>
+<description><![CDATA[ㅑ vowels]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅣ]]></ruleName>
+<productionSet><![CDATA[vowels]]></productionSet>
+<label><![CDATA[ㅣ]]></label>
+<description><![CDATA[ㅣ vowels]]></description>
+</productionRule>
+<productionRule>
+<ruleName><![CDATA[ㅕ]]></ruleName>
+<productionSet><![CDATA[vowels]]></productionSet>
+<label><![CDATA[ㅕ]]></label>
+<description><![CDATA[ㅕ vowels]]></description>
+</productionRule>
+</stateGraph>
