@@ -1,0 +1,254 @@
+/*
+ * HangulTutor: Nools production model, written from the cognitive task analysis (Google Sheet "CTA" + the R1-R7 rule table).
+ *
+ * Model:   the learner's pronunciation of one JUNCTION (two adjacent syllables, e.g. 심리) is a student action. The Python
+ *          service (hangultutor/cta.py, tutor_feedback) reports which sound was produced; the tutor turns that into a
+ *          StudentValues WME (selection "wordN", input "<what was said at the junction>").
+ *          Input vocabulary:  "l"  "n"  "tap"  "r"(English /ɹ/)  "moved"(final moved over)  "spelled"(each letter as written)
+ *
+ * Categories (from the CTA):
+ *   TARGET     R1, R2, R3, R7                  correct rules
+ *   HIDDEN     CheckPrecedingSound             the un-taught step: look at the sound before ㄹ to choose [l] or [n]
+ *   STRATEGY   Anchor, Citation, RecalledRule  how learners (correctly or not) arrive at a sound
+ *   BUGGY      VisualConfusion, MissedRule, OverAppliedR2, LAsEnglishR, VowelSubstitution, NoRechunking
+ *
+ * Letters: ㄴ n, ㄹ r/l, ㅁ m, ㅇ ng (final) / silent (initial), ㄱ k, ㅂ p.
+ * CTAT API used: define/rule/when/then, assert, modify, retract, halt, predictSAI(selection, action, input, hintText, kc, buggy).
+ * NOTE: predictSAI's trailing arguments (hint, kc label, buggy flag) are written against the CTAT Nools documentation from
+ * memory and are UNTESTED in a live CTAT build; adjust them to the signature your CTAT version exposes.
+ */
+
+// ------------------------------------------------------------------ working memory
+define Junction {                     // two adjacent syllables, set up from the problem
+    word: null,                       // "심리"
+    selection: null,                  // CTAT component, e.g. "word1"
+    prevFinal: null,                  // final consonant of syllable 1 as a letter: "ㅁ" "ㄴ" "ㄱ" ... or "" (none)
+    nextInitial: null,                // initial consonant of syllable 2: "ㄹ" "ㅇ" ...
+    betweenVowels: false,             // ㄹ with a vowel on each side (and no final consonant before it)
+    targetVowel: null,                // IPA of the syllable's vowel as in diagnosis.target_vowel: "ʌ" for ㅓ
+    exception: false,                 // memorized R2b compound (의견란, 생산량, 결단력)
+    constructor: function (word, selection, prevFinal, nextInitial, betweenVowels, exception, targetVowel) {
+        this.targetVowel = targetVowel || null;
+        this.word = word; this.selection = selection; this.prevFinal = prevFinal; this.nextInitial = nextInitial;
+        this.betweenVowels = !!betweenVowels; this.exception = !!exception;
+    }
+};
+
+define PrecedingSound {               // result of the hidden step
+    selection: null,
+    cls: null,                        // "lateral" (ㄴ, ㄹ -> R1) | "nasalizing" (ㅁ ㅇ ㄱ ㅂ -> R2)
+    constructor: function (selection, cls) { this.selection = selection; this.cls = cls; }
+};
+
+define StudentValues {                // the student's action (filled in by the tutor from /analyze output)
+    selection: null, action: null, input: null,
+    constructor: function (selection, action, input) { this.selection = selection; this.action = action; this.input = input; }
+};
+
+define Knowledge {                    // learner-model flags used by the strategy / buggy rules
+    r1Retrieved: false,               // learner has been shown / has retrieved R1 (blocks the over-applied-R2 bug)
+    letterKnown: true,                // learner knows this letter's sound
+    syllablesDecoded: false, wordTimedAsOne: true,
+    constructor: function (r1, known, decoded, chunked) {
+        this.r1Retrieved = !!r1; this.letterKnown = known !== false; this.syllablesDecoded = !!decoded; this.wordTimedAsOne = chunked !== false;
+    }
+};
+
+// ------------------------------------------------------------------ HIDDEN STEP (the one to teach)
+// IF ㄹ is adjacent to ㄴ, ㅁ, ㅇ, ㄱ, or ㅂ, THEN check the preceding sound to choose [l] or [n].
+rule CheckPrecedingSound {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && !j.exception && (j.prevFinal == "ㄴ" || j.prevFinal == "ㄹ" ||
+                                                               j.prevFinal == "ㅁ" || j.prevFinal == "ㅇ" ||
+                                                               j.prevFinal == "ㄱ" || j.prevFinal == "ㅂ");
+        not(p: PrecedingSound p.selection == j.selection);
+    }
+    then {
+        var cls = (j.prevFinal == "ㄴ" || j.prevFinal == "ㄹ") ? "lateral" : "nasalizing";
+        assert(new PrecedingSound(j.selection, cls));
+    }
+}
+
+// ------------------------------------------------------------------ TARGET rules
+// R1 Lateralization: IF ㄴ and ㄹ are adjacent, THEN say both as [l].   연락 [열락], 일년 [일련], 신라 [실라], 편리 [펼리]
+rule R1 {
+    when {
+        j: Junction j.nextInitial == "ㄹ";
+        p: PrecedingSound p.selection == j.selection && p.cls == "lateral";
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "l",
+                   "Look at the sound before ㄹ. If it is ㄴ or ㄹ, say both as an 'l' sound.", "R1", false);
+    }
+}
+
+// R2 Nasalization of ㄹ: IF ㄹ follows ㅁ, ㅇ, ㄱ, or ㅂ, THEN say ㄹ as [n].   종로 [종노], 심리 [심니], 국립 [궁닙], 협력 [혐녁]
+rule R2 {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && !j.exception;
+        p: PrecedingSound p.selection == j.selection && p.cls == "nasalizing";
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "n",
+                   "Look at the sound before ㄹ. After m, ng, k or p, ㄹ becomes 'n'.", "R2", false);
+    }
+}
+
+// R2b Memorized Sino-Korean compounds (의견란 [의견난], 생산량 [생산냥], 결단력 [결딴녁]): ㄴ+ㄹ but ㄹ -> [n].
+rule R2b {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && j.exception;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "n",
+                   "This word is a memorized exception: ㄹ is said as 'n' even after ㄴ.", "R2b", false);
+    }
+}
+
+// R3 Liaison: IF a syllable ends in a consonant AND the next begins with silent ㅇ, THEN move the final over.
+//    한국어 [한구거], 음악 [으막], 먹어요 [머거요]
+rule R3 {
+    when {
+        j: Junction j.nextInitial == "ㅇ" && j.prevFinal != "" && j.prevFinal != null;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "moved",
+                   "The next syllable starts with a silent ㅇ. Where does the last sound of the first syllable go?", "R3", false);
+    }
+}
+
+// R7 Tap: IF ㄹ is between vowels, THEN say a light tap, not English /ɹ/.   어려워요, 편리하다 (after R1)
+rule R7 {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && j.betweenVowels;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "tap",
+                   "A quick tap: touch the tongue tip once, lightly, behind the upper teeth, like the middle of 'butter'.", "R7", false);
+    }
+}
+
+// ------------------------------------------------------------------ STRATEGIES
+// Anchor (C, O): IF a letter's sound is unknown, THEN say the initial sound of an English word starting with a similar-looking letter.
+// Correct when the look-alike really matches; otherwise it produces VisualConfusion errors.
+rule Anchor {
+    when {
+        k: Knowledge k.letterKnown == false;
+        j: Junction;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "spelled",
+                   "Not sure of this letter? Use a word you know that starts with a similar sound, then listen to the example.",
+                   "Anchor", false);
+    }
+}
+
+// Citation (O): IF I have read each syllable, THEN say them in sequence without adjustment.   (correct only with no rule environment)
+rule Citation {
+    when {
+        j: Junction j.nextInitial != "ㄹ" && j.nextInitial != "ㅇ" && !j.betweenVowels;
+        k: Knowledge k.syllablesDecoded == true;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "spelled", "", "Citation", false);
+    }
+}
+
+// Recalled rule (N): IF the letters match a remembered environment, THEN apply its associated rule.
+// Same predictions as R1/R2/R3/R7; it is the retrieval path that skips the hidden step once the rule is automatic.
+rule RecalledRule {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && !j.exception && j.prevFinal != "";
+        k: Knowledge k.r1Retrieved == true;
+        s: StudentValues s.selection == j.selection;
+    }
+    then {
+        var said = (j.prevFinal == "ㄴ" || j.prevFinal == "ㄹ") ? "l" : "n";
+        predictSAI(j.selection, "UpdateTextField", said, "", "RecalledRule", false);
+    }
+}
+
+// ------------------------------------------------------------------ BUGGY rules (each predicts a WRONG answer and gives bug feedback)
+// Visual confusion (C): IF a letter looks like another, THEN say that letter's sound.   (ㅊ read as "J", ㅍ as "M", ㅂ as ㅁ)
+rule VisualConfusion {
+    when {
+        j: Junction;
+        k: Knowledge k.letterKnown == false;
+        s: StudentValues s.selection == j.selection && s.input == "lookalike";
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "lookalike",
+                   "These two letters look alike but sound different. Listen to both one after the other.", "VisualConfusion", true);
+    }
+}
+
+// Missed rule (O): IF the word is 심리, 일년, or 신라, THEN say each letter as spelled.
+rule MissedRule {
+    when {
+        j: Junction j.word == "심리" || j.word == "일년" || j.word == "신라";
+        s: StudentValues s.selection == j.selection && s.input == "spelled";
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "spelled",
+                   "Look at the sound before ㄹ in " + j.word + ". Does ㄹ sound the way it is spelled?", "MissedRule", true);
+    }
+}
+
+// Over-applied R2 (N): IF ㄴ precedes ㄹ AND R1 is not retrieved, THEN say ㄹ as [n].
+rule OverAppliedR2 {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && j.prevFinal == "ㄴ" && !j.exception;
+        k: Knowledge k.r1Retrieved == false;
+        s: StudentValues s.selection == j.selection && s.input == "n";
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "n",
+                   "ㄴ before ㄹ is not like ㅁ, ㅇ, ㄱ, ㅂ. Check the sound before ㄹ: after ㄴ, say 'l'.", "OverAppliedR2", true);
+    }
+}
+
+// ㄹ as /ɹ/ (O, C): the English r instead of the light tap.
+rule LAsEnglishR {
+    when {
+        j: Junction j.nextInitial == "ㄹ" && j.betweenVowels;
+        s: StudentValues s.selection == j.selection && s.input == "r";
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "r",
+                   "That is the English 'r'. Say ㄹ with one quick tap of the tongue instead.", "LAsEnglishR", true);
+    }
+}
+
+// ㅓ -> ㅗ/ㅏ (O): vowel substitution.
+rule VowelSubstitution {
+    when {
+        j: Junction j.targetVowel == "ʌ";                      // only when the target vowel is ㅓ
+        s: StudentValues s.selection == j.selection && (s.input == "vowel:o" || s.input == "vowel:a");
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", s.input,
+                   "ㅓ is said with the mouth more open than ㅗ and the lips relaxed, not rounded. Compare ㅓ with ㅗ and ㅏ.",
+                   "VowelSubstitution", true);
+    }
+}
+
+// No re-chunking (C): IF each syllable is decoded, THEN move on without rereading the word.
+rule NoRechunking {
+    when {
+        j: Junction;
+        k: Knowledge k.syllablesDecoded == true && k.wordTimedAsOne == false;
+        s: StudentValues s.selection == j.selection && s.input == "choppy";
+    }
+    then {
+        predictSAI(j.selection, "UpdateTextField", "choppy",
+                   "You read each syllable separately. Say " + j.word + " again as one smooth word, at normal speed.",
+                   "NoRechunking", true);
+    }
+}

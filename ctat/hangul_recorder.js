@@ -5,6 +5,7 @@
  *
  * Student metrics per word (from the service): response_ms  = time from Start (or the previous Next) until speech began
  *                                              accuracy     = 0..1 similarity of the word to the reference
+ *                         junction     = vocabulary word for ctat/hangul_tutor.nools (see junctionInput)
  */
 (function (root) {
   const CFG = {
@@ -23,18 +24,41 @@
     } else console.log("[no CTAT] ", selection, "=", input);
   }
 
+  // ---- junction vocabulary for ctat/hangul_tutor.nools (StudentValues.input, reported as <word>_junction) ----------
+  //   l | n | tap | moved   the rule sound was produced      spelled  said as spelled (missed rule / no rule word)
+  //   r                      ㄹ as English /ɹ/                  lookalike  look-alike letter said (ㅊ as J ...)
+  //   vowel:o | vowel:a      ㅓ (target_vowel ʌ) said as ㅗ / ㅏ                  choppy     syllables read one by one (no re-chunking)
+  // The audio cannot separate a MISSED rule from an OVER-APPLIED R2 (both fail the rule token), so a failed R1/R2/R3 is
+  // reported "spelled"; pass reported[i] ("n" or "spelled") in opts to override once the learner says which pattern they used.
+  const RULE_SOUND = { R1: "l", R2: "n", R3: "moved", R7: "tap" };
+  function junctionInput(w, reported) {
+    const dx = w.diagnosis || [], rule = dx.find((d) => RULE_SOUND[d.kc] && d.layer === "rules" && d.kc !== "R7");
+    if (w.passed) {                                        // expected sound of the first rule environment, else plain reading
+      const env = (w.rule_environments || []).find((e) => RULE_SOUND[e.kc]);
+      return env ? RULE_SOUND[env.kc] : "spelled";
+    }
+    if (rule) return reported || "spelled";
+    if (dx.some((d) => d.kc === "R7")) return "r";
+    const v = dx.find((d) => d.kc === "vowels" && d.target_vowel === "ʌ" && (d.heard_as === "o" || d.heard_as === "a"));   // ㅓ only
+    if (v) return "vowel:" + v.heard_as;
+    if (dx.some((d) => d.kc === "letters")) return "lookalike";
+    if (dx.some((d) => d.kc === "rechunk")) return "choppy";
+    return "";
+  }
+
   // Same shape as POST /analyze. Odd items pass, even items fail (accuracy 0.42, with tips), so both paths get exercised.
   function mockResponse(targets, clicks) {
     const words = targets.map((t, i) => {
       const pass = i % 2 === 0, prev = i ? clicks[i - 1] : 0;
       const resp = Math.max(0, Math.round((clicks[i] || prev + 2000) - prev - 1200));
-      return { ipa: t, score: pass ? 0.81 : 0.42, accuracy: pass ? 0.81 : 0.42, passed: pass, response_ms: resp,
+      return { ipa: t, score: pass ? 0.81 : 0.42, accuracy: pass ? 0.81 : 0.42, passed: pass, response_ms: resp, error_category: pass ? null : "vowel",
                feedback: pass ? [] : ["Good: your ㅋ was right.", "The vowel came out like ㅏ, but the target is ㅓ. To make ㅓ, open your mouth about halfway and relax your lips (don't round them).", "Listen to the example again, then try once more."],
                diagnosis: pass ? [] : [{ kc: "vowels", layer: "letters", error_type: "vowel_or_l_substitution", response: "contrast+cue" }],
                drills: pass ? [] : [{ kind: "contrast", type: "vowel", items: [{ text: "어", note: "target" }, { text: "아", note: "what you said" }] }] };
     });
     return { ok: true, overall_score: 0.6, passed: words.every((w) => w.passed), pass_threshold: 0.6, warnings: [], words,
-             summary: words.map((w) => ({ target: w.ipa, response_ms: w.response_ms, accuracy: w.accuracy, passed: w.passed })) };
+             summary: words.map((w) => ({ target: w.ipa, response_ms: w.response_ms, accuracy: w.accuracy, passed: w.passed,
+                                         error_category: w.error_category })) };
   }
 
   class HangulRecorder {
@@ -42,6 +66,7 @@
       Object.assign(CFG, opts.config || {});
       this.targets = targets;                 // Hangul and/or IPA strings, one per item, in tutor order
       this.hintLevel = opts.hintLevel || 1;   // attempt number (int, or one per item): 1 = cue only, >=2 = explain the rule
+      this.reported = opts.reported || [];     // optional per item: what the learner says they did at an R1/R2 junction ("n" | "spelled")
       this.onResult = opts.onResult || (() => {});
       this.clicks = []; this.chunks = []; this.index = 0;
     }
@@ -87,11 +112,12 @@
         CTAT_SEND(n + "_response_ms", w.response_ms == null ? "" : w.response_ms);
         CTAT_SEND(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
         // hard fail, no partial credit; the category (aspiration | pitch | vowel | voicing | other) picks the graph's buggy edge
+        CTAT_SEND(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
         CTAT_SEND(n, w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other"));
       });
     }
   }
-  root.HangulRecorder = HangulRecorder; root.HangulMockResponse = mockResponse;
+  root.HangulRecorder = HangulRecorder; root.HangulJunctionInput = junctionInput; root.HangulMockResponse = mockResponse;
   // ---- attempt-next-to-target feedback --------------------------------------------------------------------------
   // Per item: text feedback, then "You" and "Example" rows (play button + waveform on one shared time axis, sound
   // boundaries labelled in Hangul, sounds that missed tinted), and "Play both" (you, then the example).

@@ -236,7 +236,9 @@ def tutor_feedback(target, tokens, timing=None, passed=False, hint_level=1):
                 drill = _contrast("vowel", [{"text": _syl(11, tv), "note": "target"}, {"text": _syl(11, sv), "note": "what you said"}]) \
                     if tv is not None and sv is not None else None
                 findings.append((None, None, {"kc": "vowels", "layer": "letters", "error_type": "vowel_or_l_substitution",
-                                               "heard_as": sl, "hint_level": level, "response": "contrast+cue", "tokens": [k]},
+                                               "target_vowel": ipa.canonical(t["token"]), "heard_as": sl,
+                                               "syllables": sy[sy_of[k]]["ch"] if k in sy_of else None,
+                                               "hint_level": level, "response": "contrast+cue", "tokens": [k]},
                                  drill, set()))
         # --- look-alike letters: the consonant failed and has a visually confusable partner
         for k in failed:
