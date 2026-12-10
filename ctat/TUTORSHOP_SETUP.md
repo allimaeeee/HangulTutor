@@ -36,8 +36,14 @@ All three files to upload are in this folder (`ctat/`).
      already returns. The speech page should load the two scripts above, not that one.
 4. **Open the graph with the interface** `hangul_speech_level1.html`. Test without a microphone or server by adding `?mock=1`
    to the interface URL (items 1, 3, 5 pass; 2, 4 send `fail:vowel`). Real use needs `?server=https://<your https service>`.
-5. **Check on first test:** hidden `_response_ms` / `_accuracy` / `_junction` updates may be graded as steps with no edge
-   in the graph; if so, mark them as non-graded or add matching edges.
+5. **Telemetry is not graded.** The hidden `_response_ms` / `_accuracy` / `_junction` components have no edges in the
+   graph. `hangul_recorder.js` sends them with `CTAT_LOG`, which calls
+   `processComponentAction(sai, DO_NOT_TUTOR, true)`: still logged to DataShop as an `ATTEMPT`, never traced.
+   Do **not** switch them back to `gradeSAI`. Traced, each one is an unmatched action graded as an error and charged
+   against whatever skills the current links carry - 15 bogus errors per batch, and a skill model that moves the wrong
+   way. Measured on a clean session: `word1 = pass` lifts ㄱ and ㅏ from 30% to 66%, and one traced `word1_accuracy`
+   then dropped ㄱ to 50.8% and ㅑ to 26.8%. There is no `data-ctat-tutor` attribute in this CTAT build to do it
+   per component (`data-ctat-purpose` is drag-and-drop only), so it has to be done at the call.
 6. **Skip.** `build_speech_brd.py` emits a `skip` edge per item alongside `pass` and the five `fail:` edges.
    It advances like a pass but carries no skills, so a skipped item earns no KC credit and does not lift the
    skill bar. Without that edge a `skip` is an unmatched action and the student is stuck on the item.

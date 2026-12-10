@@ -1,4 +1,5 @@
-/* HangulTutor recorder for a CTAT HTML tutor.  UNTESTED against a live CTAT tutor: check CTAT_SEND() against your CTAT version.
+/* HangulTutor recorder for a CTAT HTML tutor. CTAT_SEND() and CTAT_LOG() are verified against a live tutor
+ * (CTAT current, TutorShop): outcomes trace, telemetry logs without tracing. Re-check both on a CTAT upgrade.
  *
  * Flow: [Start recording] -> student says item 1 -> [Next word] -> ... -> last [Next word] ends the batch -> upload ->
  * feedback shown ONLY now (end of batch) -> each item reported to the behavior graph, a fail being a hard fail.
@@ -20,7 +21,9 @@
   // ctatReady() must be true before the student starts: if ctatloader.js did not load (CDN outage, network policy),
   // commShell is never created and every send below falls through to console.log. The batch would still show feedback,
   // so the student sees apparent success while the graph records nothing. The page must refuse to start in that case.
-  let ctatMissed = false;
+  let ctatMissed = false;                   // an OUTCOME (pass/skip/fail) never reached the tutor
+  let telemetryMissed = false;              // only _response_ms / _accuracy / _junction was lost: DataShop is thinner,
+                                            // but the student's answers were graded, so don't tell them to redo anything
   function ctatShell() {
     const shell = root.CTATCommShell && root.CTATCommShell.commShell;
     if (!shell) return null;
@@ -28,11 +31,38 @@
   }
   function ctatReady() { return !!ctatShell(); }
   function ctatMissing() { return ctatMissed; }
+  function telemetryMissing() { return telemetryMissed; }
   function CTAT_SEND(selection, input) {
     const shell = ctatShell();
     if (shell && typeof shell.gradeSAI === "function") shell.gradeSAI(selection, CFG.action, String(input));   // same call the old tutor uses
     else if (shell && root.CTATSAI) shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)));
     else { ctatMissed = true; console.log("[no CTAT] ", selection, "=", input); }
+  }
+  // ---- telemetry: logged to DataShop, NOT traced against the behavior graph.
+  // _response_ms, _accuracy and _junction have no edges in the graph. Sent through gradeSAI they are traced as
+  // student steps, graded as errors, and charged against whatever skills the current links carry: 15 bogus
+  // incorrect actions per batch and a skill model that moves the wrong way (a correct item can end up below its
+  // starting estimate). processComponentAction(sai, DO_NOT_TUTOR) takes CTAT's untutored path, which still calls
+  // logSemanticEvent(..., "ATTEMPT", ...) but never reaches the tracer.
+  function doNotTutor() {
+    try { return root.CTAT.Component.Base.Tutorable.Options.TutorComponent.DO_NOT_TUTOR; } catch (e) { return false; }
+  }
+  // Never throws: report() sends telemetry before the outcomes, and an exception here would propagate out of
+  // finish(), hit the page's catch, and report every item as fail:other - turning a passing batch into a failing one.
+  function CTAT_LOG(selection, input) {
+    try {
+      const shell = ctatShell();
+      if (!shell) { ctatMissed = true; console.log("[no CTAT] ", selection, "=", input); return; }
+      if (root.CTATSAI && typeof shell.processComponentAction === "function") {
+        shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)), doNotTutor(), true);
+      } else {                                 // drop it rather than grade it as a step, but say so
+        telemetryMissed = true;
+        console.warn("[no untutored path] ", selection, "=", input);
+      }
+    } catch (e) {
+      telemetryMissed = true;
+      console.warn("[telemetry send failed] ", selection, "=", input, e);
+    }
   }
 
   // ---- junction vocabulary for ctat/hangul_tutor.nools (StudentValues.input, reported as <word>_junction) ----------
@@ -126,17 +156,17 @@
       }
       result.summary.forEach((w, i) => {
         const n = CFG.selectionPrefix + (i + 1);
-        CTAT_SEND(n + "_response_ms", w.response_ms == null ? "" : w.response_ms);
-        CTAT_SEND(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
+        CTAT_LOG(n + "_response_ms", w.response_ms == null ? "" : w.response_ms);
+        CTAT_LOG(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
         // hard fail, no partial credit; the category (aspiration | pitch | vowel | voicing | other) picks the graph's buggy edge
-        CTAT_SEND(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
+        CTAT_LOG(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
         CTAT_SEND(n, this.skipped.has(i) ? "skip"
                                          : (w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other")));
       });
     }
   }
   root.HangulRecorder = HangulRecorder; root.HangulJunctionInput = junctionInput; root.HangulMockResponse = mockResponse;
-  root.HangulCtatReady = ctatReady; root.HangulCtatMissing = ctatMissing;
+  root.HangulCtatReady = ctatReady; root.HangulCtatMissing = ctatMissing; root.HangulTelemetryMissing = telemetryMissing;
   // ---- attempt-next-to-target feedback --------------------------------------------------------------------------
   // Per item: text feedback, then "You" and "Example" rows (play button + waveform on one shared time axis, sound
   // boundaries labelled in Hangul, sounds that missed tinted), and "Play both" (you, then the example).

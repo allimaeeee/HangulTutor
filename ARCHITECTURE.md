@@ -217,7 +217,10 @@ selection (the `diagnosis` list is the input for that); thresholds are uncalibra
 `ctat/hangul_recorder.js` + `ctat/demo.html`: Start recording / Next word buttons, one upload per batch, feedback shown only at
 the end of the batch. Student metrics per word (`summary[]` in the response): `response_ms` (time from Start or the previous
 Next until speech begins; unknown for items after the first when no click times are sent) and `accuracy` (0-1 score).
-Each word is reported to the behavior graph as `pass` / `fail` (hard fail, no partial credit), plus `wordN_response_ms` and
-`wordN_accuracy`. The CTAT call (`CTATCommShell.commShell.processComponentAction`) is UNTESTED against a live tutor.
+Each word is reported to the behavior graph as `pass` / `skip` / `fail:<category>` (hard fail, no partial credit).
+`wordN_response_ms`, `wordN_accuracy` and `wordN_junction` are **not** graded: they have no edges in the graph, so
+`CTAT_LOG` sends them with `processComponentAction(sai, DO_NOT_TUTOR, true)`, which logs an `ATTEMPT` for DataShop
+without reaching the tracer. Both calls are verified against a live tutor (CTAT current, on TutorShop): outcomes trace
+and move the skill bars, telemetry leaves them untouched. Re-check on a CTAT upgrade.
 Mock mode: `ctat/demo.html` ships with "Mock mode" ticked (`config: {mock: true}`): no microphone or server, canned
 `/analyze`-shaped results (odd items pass, even items fail) so the CTAT wiring and behavior graph can be tested alone.
