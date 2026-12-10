@@ -150,8 +150,11 @@
     }
     report(result) {
       if (!result.ok) {                        // unusable recording: every item is a fail, retry the batch
-        this.targets.forEach((_, i) => CTAT_SEND(CFG.selectionPrefix + (i + 1),
-                                                 this.skipped.has(i) ? "skip" : "fail:other"));
+        this.targets.forEach((_, i) => {
+          const n = CFG.selectionPrefix + (i + 1);
+          if (this.skipped.has(i)) CTAT_SEND(n + "_skip", "skip");
+          else CTAT_SEND(n, "fail:other");
+        });
         return;
       }
       result.summary.forEach((w, i) => {
@@ -160,8 +163,9 @@
         CTAT_LOG(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
         // hard fail, no partial credit; the category (aspiration | pitch | vowel | voicing | other) picks the graph's buggy edge
         CTAT_LOG(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
-        CTAT_SEND(n, this.skipped.has(i) ? "skip"
-                                         : (w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other")));
+        // a skipped item reports on its own selection, which carries no skills, so skipping earns no KC credit
+        if (this.skipped.has(i)) CTAT_SEND(n + "_skip", "skip");
+        else CTAT_SEND(n, w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other"));
       });
     }
   }

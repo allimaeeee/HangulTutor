@@ -29,6 +29,7 @@ All three files to upload are in this folder (`ctat/`).
    - After the `word5_accuracy` input line, before the closing `</div>` of `#app`, add:
      ```html
      <input type="text" id="word1_junction" class="CTATTextInput" style="display:none"><input type="text" id="word2_junction" class="CTATTextInput" style="display:none"><input type="text" id="word3_junction" class="CTATTextInput" style="display:none"><input type="text" id="word4_junction" class="CTATTextInput" style="display:none"><input type="text" id="word5_junction" class="CTATTextInput" style="display:none">
+     <input type="text" id="word1_skip" class="CTATTextInput" style="display:none"><input type="text" id="word2_skip" class="CTATTextInput" style="display:none"><input type="text" id="word3_skip" class="CTATTextInput" style="display:none"><input type="text" id="word4_skip" class="CTATTextInput" style="display:none"><input type="text" id="word5_skip" class="CTATTextInput" style="display:none">
      ```
    - Save. `hangul_level1.js` and `hangul_level1_v2.html` stay untouched. `hangul_level1.js` is a separate,
      older implementation of this screen: it reconstructs the failure category from the English feedback text
@@ -48,7 +49,11 @@ All three files to upload are in this folder (`ctat/`).
    It advances like a pass but carries no skills, so a skipped item earns no KC credit and does not lift the
    skill bar. Without that edge a `skip` is an unmatched action and the student is stuck on the item.
    The page shows **I can't say this one** once recording starts; it calls `HangulRecorder.skip()`, which marks the
-   item and reports `skip` for it at the end of the batch instead of `pass`/`fail:`.
+   item and, at the end of the batch, reports `skip` on `word<i>_skip` instead of `pass`/`fail:` on `word<i>`.
+   The separate selection is load-bearing. CTAT attributes skill credit per **step**, not per traversed link, so a
+   skip edge sharing the `word<i>` selection is credited with that step's skills even though the edge itself carries
+   none - measured on a clean session, a lone `word2 = skip` lifted ㄱ and ㅑ from 30% to 66%. On its own selection,
+   with no skills anywhere on it, it credits nothing, the same way the `done` step does.
 7. **Connection guard.** The page will not let a student start unless `window.HangulCtatReady()` is true (it waits up
    to 10 s). If `ctatloader.js` cannot be fetched the student sees "This page is not connected to the tutor" instead of
    recording a whole batch that goes nowhere. `window.HangulCtatMissing()` reports the same failure after the fact, and

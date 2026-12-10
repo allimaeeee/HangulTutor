@@ -266,7 +266,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>1</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>9332c429-2ffd-4ca2-b119-4586875c2fdb</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>def588b8-fd70-4212-b00a-d2ab2f78f311</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가.]]></hintMessage>
@@ -315,7 +315,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>2</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>46e26fd1-84ac-45ff-900f-25ba5ef354b4</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>eb8428e7-dbb5-4e1b-a40f-9c7e7dc39fc9</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
 <buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
@@ -360,7 +360,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>3</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>12adeb9f-0a85-4b12-9dd8-79cf32d859a0</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>bd5d0141-7b08-4d38-a740-d3916e44badb</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
 <buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
@@ -405,7 +405,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>4</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>dbbcc8ba-e94e-4e34-9a25-0bfa478b73e9</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c11c3bb8-fc04-4fc8-ab37-f0ce439763ec</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
 <buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
@@ -450,7 +450,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>5</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8573210e-0016-47e4-95c3-0bc79fffd16d</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>3298f895-f267-4b60-a61b-1ba12504dd6a</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
 <buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
@@ -495,7 +495,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>6</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c7f13cea-d112-4812-8e33-cf189718f88a</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>abb388da-7a7a-4e24-88bb-5da5208dfd90</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
 <buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 가 again.]]></hintMessage>
@@ -540,7 +540,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>7</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>ce395ede-1b42-4068-9f32-99feb348f04e</transaction_id><Selection><value>word1</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>25c6b0d4-42a9-464c-8595-8d3ce25d0ccc</transaction_id><Selection><value>word1_skip</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Skip only if you cannot record 가 at all.]]></hintMessage>
@@ -552,7 +552,7 @@
 <Selection>
 <matcher>
 <matcherType>ExactMatcher</matcherType>
-<matcherParameter name="single"><![CDATA[word1]]></matcherParameter>
+<matcherParameter name="single"><![CDATA[word1_skip]]></matcherParameter>
 </matcher>
 </Selection>
 <Action>
@@ -585,7 +585,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>8</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>f96a786c-b5c6-419c-8427-1b009ce5f00b</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>d356d0da-8d43-4a91-a093-36fd3b4aa047</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸.]]></hintMessage>
@@ -634,7 +634,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>9</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>ca9301c4-e549-4c87-a271-3e0c3c3f1bbd</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>068b1c03-d908-4fc9-bed0-c5fc4dbfb9c7</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
 <buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
@@ -679,7 +679,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>10</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>46c12dbc-5888-41e8-8a38-0c16214bdc7c</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c30f15d7-d977-49bf-8990-8c1681825f6d</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
 <buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
@@ -724,7 +724,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>11</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>1a57e04c-2127-432c-b581-4e9a4939abbb</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>2196b85f-2b15-4663-a159-46703450eda4</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
 <buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
@@ -769,7 +769,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>12</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c0d0db82-2666-431d-9e0c-1c901334d6f4</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>5e74da7d-a9fc-467b-bbef-bb5ffc985672</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
 <buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
@@ -814,7 +814,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>13</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>617331c8-e8b3-4eab-969d-f7038ad531e3</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>99e6350e-3e51-4ba0-9342-3d3f2125f65f</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
 <buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 갸 again.]]></hintMessage>
@@ -859,7 +859,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>14</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>751336ad-9380-426d-96b0-a84d090998d4</transaction_id><Selection><value>word2</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>b504e614-cb96-4222-a858-6b5aaec642af</transaction_id><Selection><value>word2_skip</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Skip only if you cannot record 갸 at all.]]></hintMessage>
@@ -871,7 +871,7 @@
 <Selection>
 <matcher>
 <matcherType>ExactMatcher</matcherType>
-<matcherParameter name="single"><![CDATA[word2]]></matcherParameter>
+<matcherParameter name="single"><![CDATA[word2_skip]]></matcherParameter>
 </matcher>
 </Selection>
 <Action>
@@ -904,7 +904,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>15</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8bee3763-a5f0-4c23-9631-a6687dd3eba8</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>be10dc39-528c-4af1-9b0f-ba207b65c7ab</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리.]]></hintMessage>
@@ -953,7 +953,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>16</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>83418370-ff1f-4d0b-b8ec-d5e72bd7647e</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8e535556-5418-420c-afc2-2c8ccd756b1d</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
 <buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
@@ -998,7 +998,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>17</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>051d2ac7-3c25-46a4-8434-f1afc8abaadb</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>5faf7ee2-9b89-4955-89d2-9d1501bcbe09</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
 <buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
@@ -1043,7 +1043,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>18</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>ef5ed075-bacf-4bae-9353-f45e63638054</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>51e49739-32a2-440b-b688-bbd55f44ef4a</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
 <buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
@@ -1088,7 +1088,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>19</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>fd0207db-7f29-4bfb-a72c-96135f446c65</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>34035fa6-af9a-4e9e-a881-4942945b12e0</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
 <buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
@@ -1133,7 +1133,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>20</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>30fb4734-35a2-4f28-b696-717511237db7</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>65204ec8-76c4-43da-bf1b-ab68e1e86134</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
 <buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 리 again.]]></hintMessage>
@@ -1178,7 +1178,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>21</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>b08b6e32-6e3c-4188-98ad-25450bb14a8c</transaction_id><Selection><value>word3</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8f2dfce4-15e2-4048-9611-879b2aa32973</transaction_id><Selection><value>word3_skip</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Skip only if you cannot record 리 at all.]]></hintMessage>
@@ -1190,7 +1190,7 @@
 <Selection>
 <matcher>
 <matcherType>ExactMatcher</matcherType>
-<matcherParameter name="single"><![CDATA[word3]]></matcherParameter>
+<matcherParameter name="single"><![CDATA[word3_skip]]></matcherParameter>
 </matcher>
 </Selection>
 <Action>
@@ -1223,7 +1223,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>22</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>f647fee6-477b-44af-8ea6-453fef674428</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e3210f81-0fff-4213-a4fc-b33b7b40fae4</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여.]]></hintMessage>
@@ -1272,7 +1272,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>23</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>60440dfe-fee2-418a-8b6d-0c1f76678b6e</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>d527d0d1-20f8-46ed-9462-fbc6f4446629</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
 <buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
@@ -1317,7 +1317,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>24</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>868b8a73-9106-4c34-902d-47f11fb3373d</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>eb3f9785-cce0-4e06-b18b-2ed70ed20b72</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
 <buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
@@ -1362,7 +1362,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>25</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>877531bf-4c81-464a-98cd-61716365b420</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>25c73d70-8bed-4408-8ee5-90e143136157</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
 <buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
@@ -1407,7 +1407,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>26</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>195c59f2-5aa2-4fec-a444-10f1cd598ed9</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>39486d7a-ef73-4415-ba73-04ca79e414c3</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
 <buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
@@ -1452,7 +1452,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>27</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>d573a8fb-04e4-44d1-a56b-a4da8e2521a1</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8e5cfa83-2d14-404a-9829-1e25819252c9</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
 <buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 여 again.]]></hintMessage>
@@ -1497,7 +1497,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>28</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>e0059e36-0efc-4bdd-9239-c034c61ec3f8</transaction_id><Selection><value>word4</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>ded83ff9-2acb-4fed-9094-13e71ad65676</transaction_id><Selection><value>word4_skip</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Skip only if you cannot record 여 at all.]]></hintMessage>
@@ -1509,7 +1509,7 @@
 <Selection>
 <matcher>
 <matcherType>ExactMatcher</matcherType>
-<matcherParameter name="single"><![CDATA[word4]]></matcherParameter>
+<matcherParameter name="single"><![CDATA[word4_skip]]></matcherParameter>
 </matcher>
 </Selection>
 <Action>
@@ -1542,7 +1542,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>29</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>99a4bc82-f7bd-488a-b41e-45465b4dd0ff</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>a4d54db5-82d0-47c7-a7a1-7a75a40e3e2d</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[pass]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시.]]></hintMessage>
@@ -1591,7 +1591,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>30</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>61c8e0b1-77c9-46dc-a8c5-670c5cb7b402</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>73eb0073-3e99-4579-9cbb-bd46154eb1f9</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:aspiration]]></value></Input></properties></message>
 <buggyMessage>Check the puff of air after the first sound. Hold your hand in front of your mouth and compare it with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
@@ -1636,7 +1636,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>31</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>068b2410-feb4-4f77-be79-c70d8aaf02fd</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>ae3958e2-e38f-4c04-8481-d7bdc6feebb1</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:pitch]]></value></Input></properties></message>
 <buggyMessage>Listen to the pitch at the start of the vowel. It should start higher after a breathy sound and lower after a plain one.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
@@ -1681,7 +1681,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>32</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>3380791f-ee58-438d-838f-1a30db451042</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>12a1cbfe-3c9f-42d4-bf1b-71e3af938cb9</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:vowel]]></value></Input></properties></message>
 <buggyMessage>The vowel was not quite right. Watch your jaw and lips, and compare with the example.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
@@ -1726,7 +1726,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>33</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8cab67f6-f34f-47e4-bde8-8c8424131612</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8d82a298-c3fe-4fa6-b1a8-c3e7f5b586d2</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:voicing]]></value></Input></properties></message>
 <buggyMessage>This sound should be voiced. Let your voice hum through the whole sound.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
@@ -1771,7 +1771,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>34</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>02582ef7-9649-47b9-b4e7-87b0bb59aa22</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>c097d036-2116-4a4b-9dd5-d34a4d7c7a7c</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[fail:other]]></value></Input></properties></message>
 <buggyMessage>Listen to the example again and compare it with your recording.</buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Record yourself saying 시 again.]]></hintMessage>
@@ -1816,7 +1816,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>35</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>8816fc7b-ef08-402a-afea-e8fcb2df3dde</transaction_id><Selection><value>word5</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>75c10aad-69fa-471d-9db7-f413bae6350c</transaction_id><Selection><value>word5_skip</value></Selection><Action><value>UpdateTextField</value></Action><Input><value><![CDATA[skip]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Skip only if you cannot record 시 at all.]]></hintMessage>
@@ -1828,7 +1828,7 @@
 <Selection>
 <matcher>
 <matcherType>ExactMatcher</matcherType>
-<matcherParameter name="single"><![CDATA[word5]]></matcherParameter>
+<matcherParameter name="single"><![CDATA[word5_skip]]></matcherParameter>
 </matcher>
 </Selection>
 <Action>
@@ -1861,7 +1861,7 @@
 <stepSuccessfulCompletion></stepSuccessfulCompletion>
 <stepStudentError></stepStudentError>
 <uniqueID>36</uniqueID>
-<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>2a9cfa5e-b3db-4147-9d5a-d0da1cc9fef6</transaction_id><Selection><value>done</value></Selection><Action><value>ButtonPressed</value></Action><Input><value><![CDATA[-1]]></value></Input></properties></message>
+<message><verb>NotePropertySet</verb><properties><MessageType>InterfaceAction</MessageType><transaction_id>3d23073d-d581-4596-af9f-6b1c611ab5f1</transaction_id><Selection><value>done</value></Selection><Action><value>ButtonPressed</value></Action><Input><value><![CDATA[-1]]></value></Input></properties></message>
 <buggyMessage></buggyMessage>
 <successMessage></successMessage>
 <hintMessage><![CDATA[Press Done when you have recorded every syllable.]]></hintMessage>
