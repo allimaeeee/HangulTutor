@@ -27,7 +27,9 @@
     $("btnSkip").classList.add("hidden");
     $("status").textContent = window.HangulCtatMissing()
       ? "Your answers could not be sent to the tutor. Tell your teacher before you close this page."
-      : "";
+      : window.HangulTelemetryMissing()
+        ? "Your answers were graded, but some extra data could not be sent. Tell your teacher."
+        : "";
     const box = $("result");
     box.className = result.passed ? "pass" : "retry"; box.style.display = "block";
     window.renderBatchFeedback(result, box);
