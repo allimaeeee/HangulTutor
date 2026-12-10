@@ -34,6 +34,24 @@
     else if (shell && root.CTATSAI) shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)));
     else { ctatMissed = true; console.log("[no CTAT] ", selection, "=", input); }
   }
+  // ---- telemetry: logged to DataShop, NOT traced against the behavior graph.
+  // _response_ms, _accuracy and _junction have no edges in the graph. Sent through gradeSAI they are traced as
+  // student steps, graded as errors, and charged against whatever skills the current links carry: 15 bogus
+  // incorrect actions per batch and a skill model that moves the wrong way (a correct item can end up below its
+  // starting estimate). processComponentAction(sai, DO_NOT_TUTOR) takes CTAT's untutored path, which still calls
+  // logSemanticEvent(..., "ATTEMPT", ...) but never reaches the tracer.
+  function doNotTutor() {
+    try { return root.CTAT.Component.Base.Tutorable.Options.TutorComponent.DO_NOT_TUTOR; } catch (e) { return false; }
+  }
+  function CTAT_LOG(selection, input) {
+    const shell = ctatShell();
+    if (!shell) { ctatMissed = true; console.log("[no CTAT] ", selection, "=", input); return; }
+    if (root.CTATSAI && typeof shell.processComponentAction === "function") {
+      shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)), doNotTutor(), true);
+    } else {
+      console.log("[no untutored path] ", selection, "=", input);   // drop it rather than grade it as a step
+    }
+  }
 
   // ---- junction vocabulary for ctat/hangul_tutor.nools (StudentValues.input, reported as <word>_junction) ----------
   //   l | n | tap | moved   the rule sound was produced      spelled  said as spelled (missed rule / no rule word)
@@ -126,10 +144,10 @@
       }
       result.summary.forEach((w, i) => {
         const n = CFG.selectionPrefix + (i + 1);
-        CTAT_SEND(n + "_response_ms", w.response_ms == null ? "" : w.response_ms);
-        CTAT_SEND(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
+        CTAT_LOG(n + "_response_ms", w.response_ms == null ? "" : w.response_ms);
+        CTAT_LOG(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
         // hard fail, no partial credit; the category (aspiration | pitch | vowel | voicing | other) picks the graph's buggy edge
-        CTAT_SEND(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
+        CTAT_LOG(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
         CTAT_SEND(n, this.skipped.has(i) ? "skip"
                                          : (w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other")));
       });
