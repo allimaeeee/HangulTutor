@@ -41,3 +41,9 @@ All three files to upload are in this folder (`ctat/`).
 6. **Skip.** `build_speech_brd.py` emits a `skip` edge per item alongside `pass` and the five `fail:` edges.
    It advances like a pass but carries no skills, so a skipped item earns no KC credit and does not lift the
    skill bar. Without that edge a `skip` is an unmatched action and the student is stuck on the item.
+   The page shows **I can't say this one** once recording starts; it calls `HangulRecorder.skip()`, which marks the
+   item and reports `skip` for it at the end of the batch instead of `pass`/`fail:`.
+7. **Connection guard.** The page will not let a student start unless `window.HangulCtatReady()` is true (it waits up
+   to 10 s). If `ctatloader.js` cannot be fetched the student sees "This page is not connected to the tutor" instead of
+   recording a whole batch that goes nowhere. `window.HangulCtatMissing()` reports the same failure after the fact, and
+   the end-of-batch panel says so. `?mock=1` skips the guard.

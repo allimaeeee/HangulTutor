@@ -17,11 +17,22 @@
   };
 
   // ---- report to CTAT. Behavior graph: edge 'pass' = correct; anything else (incl. 'fail:<category>') = incorrect => hard fail.
-  function CTAT_SEND(selection, input) {
+  // ctatReady() must be true before the student starts: if ctatloader.js did not load (CDN outage, network policy),
+  // commShell is never created and every send below falls through to console.log. The batch would still show feedback,
+  // so the student sees apparent success while the graph records nothing. The page must refuse to start in that case.
+  let ctatMissed = false;
+  function ctatShell() {
     const shell = root.CTATCommShell && root.CTATCommShell.commShell;
+    if (!shell) return null;
+    return (typeof shell.gradeSAI === "function" || root.CTATSAI) ? shell : null;
+  }
+  function ctatReady() { return !!ctatShell(); }
+  function ctatMissing() { return ctatMissed; }
+  function CTAT_SEND(selection, input) {
+    const shell = ctatShell();
     if (shell && typeof shell.gradeSAI === "function") shell.gradeSAI(selection, CFG.action, String(input));   // same call the old tutor uses
     else if (shell && root.CTATSAI) shell.processComponentAction(new root.CTATSAI(selection, CFG.action, String(input)));
-    else console.log("[no CTAT] ", selection, "=", input);
+    else { ctatMissed = true; console.log("[no CTAT] ", selection, "=", input); }
   }
 
   // ---- junction vocabulary for ctat/hangul_tutor.nools (StudentValues.input, reported as <word>_junction) ----------
@@ -69,6 +80,7 @@
       this.reported = opts.reported || [];     // optional per item: what the learner says they did at an R1/R2 junction ("n" | "spelled")
       this.onResult = opts.onResult || (() => {});
       this.clicks = []; this.chunks = []; this.index = 0;
+      this.skipped = new Set();               // items the learner gave up on; reported as 'skip', not as a failure
     }
     async start() {
       if (CFG.mock) { this.t0 = performance.now(); return; }
@@ -84,6 +96,10 @@
       this.index += 1;
       if (this.index >= this.targets.length) return this.finish();
       return null;
+    }
+    skip() {                                   // "I can't say this one": advance, and report 'skip' for this item
+      this.skipped.add(this.index);            // the graph's skip edge advances but carries no skills, so no KC credit
+      return this.next();
     }
     async finish() {
       if (CFG.mock) { const m = mockResponse(this.targets, this.clicks); this.report(m); this.onResult(m); return m; }
@@ -104,7 +120,8 @@
     }
     report(result) {
       if (!result.ok) {                        // unusable recording: every item is a fail, retry the batch
-        this.targets.forEach((_, i) => CTAT_SEND(CFG.selectionPrefix + (i + 1), "fail:other"));
+        this.targets.forEach((_, i) => CTAT_SEND(CFG.selectionPrefix + (i + 1),
+                                                 this.skipped.has(i) ? "skip" : "fail:other"));
         return;
       }
       result.summary.forEach((w, i) => {
@@ -113,11 +130,13 @@
         CTAT_SEND(n + "_accuracy", w.accuracy == null ? "" : w.accuracy);
         // hard fail, no partial credit; the category (aspiration | pitch | vowel | voicing | other) picks the graph's buggy edge
         CTAT_SEND(n + "_junction", junctionInput((result.words || [])[i] || { passed: w.passed }, this.reported[i]));
-        CTAT_SEND(n, w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other"));
+        CTAT_SEND(n, this.skipped.has(i) ? "skip"
+                                         : (w.passed ? CFG.passOnly : "fail:" + (w.error_category || "other")));
       });
     }
   }
   root.HangulRecorder = HangulRecorder; root.HangulJunctionInput = junctionInput; root.HangulMockResponse = mockResponse;
+  root.HangulCtatReady = ctatReady; root.HangulCtatMissing = ctatMissing;
   // ---- attempt-next-to-target feedback --------------------------------------------------------------------------
   // Per item: text feedback, then "You" and "Example" rows (play button + waveform on one shared time axis, sound
   // boundaries labelled in Hangul, sounds that missed tinted), and "Play both" (you, then the example).

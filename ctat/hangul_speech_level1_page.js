@@ -24,7 +24,10 @@
     $("progress").textContent = "Batch complete";
     $("glyph").textContent = "🎉";
     $("btnRec").disabled = true;
-    $("status").textContent = "";
+    $("btnSkip").classList.add("hidden");
+    $("status").textContent = window.HangulCtatMissing()
+      ? "Your answers could not be sent to the tutor. Tell your teacher before you close this page."
+      : "";
     const box = $("result");
     box.className = result.passed ? "pass" : "retry"; box.style.display = "block";
     window.renderBatchFeedback(result, box);
@@ -41,22 +44,43 @@
   $("btnModel").classList.add("hidden"); $("btnSkip").classList.add("hidden"); $("mine").style.display = "none";
   $("iuqi").textContent = "Press Start, then say each word out loud. Press Next word after each one. You get feedback after the last word.";
   $("btnRec").textContent = "🎤 Start recording";
+  $("btnSkip").textContent = "I can't say this one";
   show();
+
+  // Refuse to start unless the behavior graph can actually be reached. Without ctatloader.js the recorder's sends
+  // fall through to console.log and the student would finish the batch, see feedback, and have nothing recorded.
+  async function requireCtat() {
+    if (config.mock) return true;
+    for (let i = 0; i < 20 && !window.HangulCtatReady(); i++) await new Promise((r) => setTimeout(r, 500));
+    if (window.HangulCtatReady()) return true;
+    $("btnRec").disabled = true; $("btnSkip").classList.add("hidden");
+    $("status").textContent = "This page is not connected to the tutor, so your work could not be recorded. " +
+      "Reload the page; if it keeps happening, tell your teacher.";
+    return false;
+  }
+  const ctatOk = requireCtat();
+
+  async function advance(how) {               // how: "next" | "skip" - both move to the next item, or end the batch
+    const last = rec.index === ITEMS.length - 1;
+    if (last) { $("btnRec").disabled = true; $("btnSkip").disabled = true; $("status").textContent = "Checking your pronunciation..."; }
+    try { await (how === "skip" ? rec.skip() : rec.next()); } catch (e) { failed(e); return; }
+    if (!last) show();
+  }
 
   $("btnRec").onclick = async () => {
     const btn = $("btnRec");
     if (!rec) {
+      if (!(await ctatOk)) return;
       rec = new window.HangulRecorder(ITEMS, { config, onResult: finished });
       btn.disabled = true;
       try { await rec.start(); }
       catch (e) { rec = null; btn.disabled = false; $("status").textContent = "The microphone is not available (" + (e && e.name) + "). Allow microphone access for this page and reload."; return; }
       btn.disabled = false; btn.textContent = "Next word ▶"; show();
+      $("btnSkip").classList.remove("hidden");
       $("status").textContent = "Recording... say the word, then press Next word.";
       return;
     }
-    const last = rec.index === ITEMS.length - 1;
-    if (last) { btn.disabled = true; $("status").textContent = "Checking your pronunciation..."; }
-    try { await rec.next(); } catch (e) { failed(e); return; }
-    if (!last) show();
+    await advance("next");
   };
+  $("btnSkip").onclick = async () => { if (rec) await advance("skip"); };
 })();
