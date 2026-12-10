@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangul junctions - sound changes</title>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/jquery.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctat.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctatloader.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; margin: 24px; color: #1b1b1f; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lede { margin: 0 0 18px; color: #444; max-width: 46em; }
+  table { border-collapse: collapse; }
+  td { padding: 6px 14px 6px 0; vertical-align: middle; }
+  td.n { color: #888; font-variant-numeric: tabular-nums; }
+  td.w { font-size: 30px; letter-spacing: 2px; }
+  .CTATTextInput { width: 150px; }
+  .key { margin-top: 22px; font-size: 14px; color: #444; max-width: 46em; }
+  .key code { background: #f1f1f4; padding: 1px 5px; border-radius: 3px; }
+  #tools { margin-top: 24px; display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  #skills { min-width: 280px; }
+</style>
+</head>
+<body>
+  <h1>Where two syllables meet</h1>
+  <p class="lede">Read each word out loud. Then type what happens to the sound where the two syllables join.</p>
+
+  <table>
+    <tbody>
+      <tr>
+        <td class="n">1</td>
+        <td class="w">연락</td>
+        <td><div id="word1" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">2</td>
+        <td class="w">일년</td>
+        <td><div id="word2" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">3</td>
+        <td class="w">심리</td>
+        <td><div id="word3" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">4</td>
+        <td class="w">신라</td>
+        <td><div id="word4" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">5</td>
+        <td class="w">종로</td>
+        <td><div id="word5" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">6</td>
+        <td class="w">편리하다</td>
+        <td><div id="word6" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">7</td>
+        <td class="w">어려워요</td>
+        <td><div id="word7" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">8</td>
+        <td class="w">한국어</td>
+        <td><div id="word8" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">9</td>
+        <td class="w">국립공원</td>
+        <td><div id="word9" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+      <tr>
+        <td class="n">10</td>
+        <td class="w">의견란</td>
+        <td><div id="word10" class="CTATTextInput" data-ctat-tutor="true"></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="key">
+    Answers: <code>l</code> both letters said as "l" &middot; <code>n</code> said as "n" &middot;
+    <code>tap</code> one quick tap &middot; <code>moved</code> the final consonant moves across &middot;
+    <code>spelled</code> read exactly as written.
+  </p>
+
+  <div id="tools">
+    <div id="hint" class="CTATHintButton"></div>
+    <div id="hintWindow" class="CTATHintWindow"></div>
+    <div id="done" class="CTATDoneButton" tabindex="0"></div>
+    <div id="skills" class="CTATSkillWindow"></div>
+  </div>
+</body>
+</html>
