@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangul junctions - sound changes</title>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/current/jquery.min.js"></script>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctat.min.js"></script>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctatloader.js"></script>
+<!-- A model-tracing tutor needs the nools engine in the page; ctat.min.js alone leaves it on "Loading..."
+     forever. These come from the lab channel, not current, because that is where nools.js ships and where
+     hangul_level1_concept.html (the package's other nools page) loads all four from. Do not mix channels. -->
+<script src="https://cdn.ctat.cs.cmu.edu/releases/lab/jquery.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/lab/nools.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/lab/ctat.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/lab/ctatloader.js"></script>
 <style>
   body { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; margin: 24px; color: #1b1b1f; }
   h1 { font-size: 20px; margin: 0 0 4px; }

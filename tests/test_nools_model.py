@@ -118,3 +118,11 @@ def test_interface_exposes_one_component_per_junction():
     for cls in ("CTATHintButton", "CTATHintWindow", "CTATDoneButton", "CTATSkillWindow"):
         assert cls in page, f"interface needs a {cls}"
     assert "ctatloader.js" in page, "without ctatloader.js the comm shell is never created"
+
+
+def test_interface_loads_the_nools_engine():
+    """ctat.min.js alone leaves a model-tracing tutor on "Loading..." forever."""
+    page = (MODEL.parent / "hangul_junctions.html").read_text(encoding="utf-8")
+    assert "nools.js" in page, "a nools tutor needs the engine in the page"
+    channels = set(re.findall(r"cdn\.ctat\.cs\.cmu\.edu/releases/([^/]+)/", page))
+    assert channels == {"lab"}, f"CTAT scripts must come from one channel, got {sorted(channels)}"
