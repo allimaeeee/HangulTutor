@@ -39,7 +39,14 @@
     console.error(err);
     if (rec) rec.report({ ok: false });
     $("btnRec").disabled = true;
-    $("status").textContent = "Something went wrong analysing your recording. Please tell your teacher.";
+    // Say which of the two it was. "Could not reach" is almost always the scorer being asleep, wrongly
+    // configured, or blocked by CORS; anything else came back from the scorer itself. The distinction is the
+    // difference between a 30 s retry and a bug report, so don't hide it behind one generic sentence.
+    const unreachable = err instanceof TypeError || /NetworkError|Failed to fetch|load failed/i.test(String(err && err.message));
+    $("status").textContent = unreachable
+      ? "Could not reach the pronunciation server. Wait about 30 seconds and try again; if it keeps happening, tell your teacher."
+      : "The server could not analyse your recording. Please tell your teacher.";
+    console.error("[hangul] batch failed:", err);
     sendDone();
   }
 
@@ -61,6 +68,10 @@
     return false;
   }
   const ctatOk = requireCtat();
+  // CFG is only merged when a recorder is constructed, i.e. on Start, so read the default straight from the
+  // recorder. Free-tier Render takes ~30 s to wake; doing this at page load buys that time back.
+  const scorer = config.server || window.HangulDefaultServer;
+  if (!config.mock && scorer) fetch(scorer + "/health", { cache: "no-store" }).catch(() => {});
 
   async function advance(how) {               // how: "next" | "skip" - both move to the next item, or end the batch
     const last = rec.index === ITEMS.length - 1;

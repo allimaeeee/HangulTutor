@@ -10,7 +10,11 @@
  */
 (function (root) {
   const CFG = {
-    server: "http://localhost:8765",          // hangultutor.server; needs HTTPS (or localhost) for the microphone
+    // The deployed service. A TutorShop page is served over HTTPS, so the scorer must be HTTPS too.
+    // Override for local development with ?server=http://localhost:8765 (localhost is exempt from the
+    // secure-context rule). Free-tier Render spins down after ~15 min idle and takes ~30 s to wake, which
+    // is why start() pings /warm as soon as recording begins.
+    server: "https://hangultutor.onrender.com",
     mock: false,                              // true: no microphone, no server; returns canned results (see mockResponse)
     passOnly: "pass",                         // value the behavior graph's correct edges should expect
     selectionPrefix: "word",                  // CTAT component names: word1, word2, ... (+ word1_response_ms, word1_accuracy)
@@ -171,6 +175,7 @@
   }
   root.HangulRecorder = HangulRecorder; root.HangulJunctionInput = junctionInput; root.HangulMockResponse = mockResponse;
   root.HangulCtatReady = ctatReady; root.HangulCtatMissing = ctatMissing; root.HangulTelemetryMissing = telemetryMissing;
+  root.HangulDefaultServer = CFG.server;   // so the page can warm the scorer before a recorder exists
   // ---- attempt-next-to-target feedback --------------------------------------------------------------------------
   // Per item: text feedback, then "You" and "Example" rows (play button + waveform on one shared time axis, sound
   // boundaries labelled in Hangul, sounds that missed tinted), and "Play both" (you, then the example).
