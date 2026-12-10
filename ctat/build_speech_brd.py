@@ -4,7 +4,7 @@
 
 Replaces the typed-romanisation steps of concept_test.brd with the components ctat/hangul_recorder.js reports to:
   word<i>  UpdateTextField  "pass"                       -> correct edge (carries the item's skills)
-  word<i>  UpdateTextField  "skip"                       -> correct edge, no skills, so skipping earns no credit
+  word<i>_skip  UpdateTextField  "skip"                  -> correct edge on its OWN selection, carrying no skills
   word<i>  UpdateTextField  "fail:<category>"            -> one buggy edge per category (compare.CATEGORIES)
   done     ButtonPressed    -1                           -> last step
 The graph is `unordered`, so the batch always completes: a failed item never blocks the others. XML shapes (header, node,
@@ -85,9 +85,12 @@ def build():
             edges.append(edge(uid_e, state(i), next_node, sel, "UpdateTextField", f"fail:{cat}", "Buggy Action",
                               f"Record yourself saying {syl} again.", buggy_msg=BUGGY_MSG[cat]))
             next_node += 1
-        # "Skip this one" advances like a pass but carries no skills, so a skipped item earns no KC credit.
+        # "Skip this one" advances like a pass but must earn no KC credit. CTAT attributes skill credit per STEP,
+        # not per traversed link: a skip edge sharing the `word<i>` selection is credited with that step's skills even
+        # when the edge itself carries none (measured: a lone word2=skip lifted ㄱ and ㅑ from 30% to 66%). So the skip
+        # gets a selection of its own, with no skills anywhere on it - like the `done` step, which credits nothing.
         uid_e += 1
-        edges.append(edge(uid_e, state(i), state(i + 1), sel, "UpdateTextField", "skip", "Correct Action",
+        edges.append(edge(uid_e, state(i), state(i + 1), sel + "_skip", "UpdateTextField", "skip", "Correct Action",
                           f"Press Skip only if you cannot record {syl} at all."))
     uid_e += 1
     edges.append(edge(uid_e, state(n_items), state(n_items) + 1, "done", "ButtonPressed", "-1", "Correct Action",
