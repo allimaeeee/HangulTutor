@@ -8,6 +8,19 @@ All three files to upload are in this folder (`ctat/`).
 2. **Scripts.** Right-click `HTML/Assets` > Upload file, once for each:
    `hangul_recorder.js` and `hangul_speech_level1_page.js`.
 3. **Interface copy** `HTML/hangul_speech_level1.html` (right-click > Open in text editor):
+   - **Add `ctatloader.js` after `ctat.min.js`:**
+     ```html
+     <script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctatloader.js"></script>
+     ```
+     Without it `CTATCommShell.commShell` is never created, so `gradeSAI` is never reachable: the page falls
+     through to its own preview path, the graph grades nothing and nothing is logged. The interface still looks
+     like it works, which makes this easy to miss. Check it in the console: `CTATCommShell.commShell` must not be null.
+   - **Add the Done button and the skill bar.** The page calls `gradeSAI("done", ...)`, and the skill window is
+     what draws the KCs that the `pass` edges carry:
+     ```html
+     <div id="done" class="CTATDoneButton" tabindex="0"></div>
+     <div id="skills" class="CTATSkillWindow"></div>
+     ```
    - Replace `<script src="Assets/hangul_level1.js" defer></script>` with
      ```html
      <script src="Assets/hangul_recorder.js"></script>
@@ -17,8 +30,14 @@ All three files to upload are in this folder (`ctat/`).
      ```html
      <input type="text" id="word1_junction" class="CTATTextInput" style="display:none"><input type="text" id="word2_junction" class="CTATTextInput" style="display:none"><input type="text" id="word3_junction" class="CTATTextInput" style="display:none"><input type="text" id="word4_junction" class="CTATTextInput" style="display:none"><input type="text" id="word5_junction" class="CTATTextInput" style="display:none">
      ```
-   - Save. `hangul_level1.js` and `hangul_level1_v2.html` stay untouched.
+   - Save. `hangul_level1.js` and `hangul_level1_v2.html` stay untouched. `hangul_level1.js` is a separate,
+     older implementation of this screen: it reconstructs the failure category from the English feedback text
+     and applies its own pass threshold, instead of using the `error_category` and `passed` the service
+     already returns. The speech page should load the two scripts above, not that one.
 4. **Open the graph with the interface** `hangul_speech_level1.html`. Test without a microphone or server by adding `?mock=1`
    to the interface URL (items 1, 3, 5 pass; 2, 4 send `fail:vowel`). Real use needs `?server=https://<your https service>`.
 5. **Check on first test:** hidden `_response_ms` / `_accuracy` / `_junction` updates may be graded as steps with no edge
    in the graph; if so, mark them as non-graded or add matching edges.
+6. **Skip.** `build_speech_brd.py` emits a `skip` edge per item alongside `pass` and the five `fail:` edges.
+   It advances like a pass but carries no skills, so a skipped item earns no KC credit and does not lift the
+   skill bar. Without that edge a `skip` is an unmatched action and the student is stuck on the item.
